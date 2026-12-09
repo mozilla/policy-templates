@@ -123,7 +123,7 @@
       <string id="PictureInPicture_group">Картинка в картинке</string>
       <string id="ProxySettings_group">Настройки прокси</string>
       <string id="SecurityDevices_group">Устройства безопасности</string>
-      <string id="FirefoxSuggest_group">Firefox Suggest (только для США)</string>
+      <string id="FirefoxSuggest_group">Firefox Suggest</string>
       <string id="ContentAnalysis_group">Анализ контента (DLP)</string>
       <string id="InterceptionPoints_group">Точки перехвата</string>
       <string id="InterceptionPoints_Clipboard_group">Буфер обмена</string>
