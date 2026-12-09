@@ -1,6 +1,6 @@
 # Firefox ADMX OMA-URIs for Intune
 
-Auto-generated from `windows/firefox.admx` (revision `8.4`). Do not edit by hand.
+Auto-generated from `windows/firefox.admx` (revision `8.5`). Do not edit by hand.
 
 Entries are grouped by top-level policy so a link to `docs/oma-uris.md#policyname` (lowercased) reaches the right section. Policies marked "(Deprecated)" in the ADML are omitted. Numbered families (e.g. `Bookmark01`-`Bookmark50`) are collapsed into a single entry with an `NN` placeholder in the URI.
 
@@ -175,6 +175,35 @@ Value templates are best-effort. JSON-blob policies (`ExtensionSettings`, `Manag
 
 ```
 ./Device/Vendor/MSFT/Policy/Config/Firefox~Policy~firefox~AIControls~SmartWindow/SmartWindow_Value
+```
+
+**Value:**
+
+```
+<enabled/>
+<data id="AIControls_Value" value="available | blocked"/>
+```
+
+### AIControls.SpeechRecognition.Locked (AI Controls > Speech Recognition > Locked)
+
+**OMA-URI:**
+
+```
+./Device/Vendor/MSFT/Policy/Config/Firefox~Policy~firefox~AIControls~SpeechRecognition/SpeechRecognition_Locked
+```
+
+**Value:**
+
+```
+<enabled/> or <disabled/>
+```
+
+### AIControls.SpeechRecognition.Value (AI Controls > Speech Recognition > Value)
+
+**OMA-URI:**
+
+```
+./Device/Vendor/MSFT/Policy/Config/Firefox~Policy~firefox~AIControls~SpeechRecognition/SpeechRecognition_Value
 ```
 
 **Value:**
@@ -2575,7 +2604,7 @@ Replace `NN` with the numeric suffix from `Bookmark01` through `Bookmark50` (50 
 
 [Full policy documentation](https://firefox-admin-docs.mozilla.org/reference/policies/firefoxsuggest/)
 
-### FirefoxSuggest.Locked (Firefox Suggest (US only) > Do not allow preferences to be changed)
+### FirefoxSuggest.Locked (Firefox Suggest > Do not allow preferences to be changed)
 
 **OMA-URI:**
 
@@ -2589,7 +2618,7 @@ Replace `NN` with the numeric suffix from `Bookmark01` through `Bookmark50` (50 
 <enabled/> or <disabled/>
 ```
 
-### FirefoxSuggest.OnlineEnabled (Firefox Suggest (US only) > Enable online suggestions)
+### FirefoxSuggest.OnlineEnabled (Firefox Suggest > Enable online suggestions)
 
 **OMA-URI:**
 
@@ -2603,7 +2632,7 @@ Replace `NN` with the numeric suffix from `Bookmark01` through `Bookmark50` (50 
 <enabled/> or <disabled/>
 ```
 
-### FirefoxSuggest.SponsoredSuggestions (Firefox Suggest (US only) > Suggestions from sponsors)
+### FirefoxSuggest.SponsoredSuggestions (Firefox Suggest > Suggestions from sponsors)
 
 **OMA-URI:**
 
@@ -2617,7 +2646,7 @@ Replace `NN` with the numeric suffix from `Bookmark01` through `Bookmark50` (50 
 <enabled/> or <disabled/>
 ```
 
-### FirefoxSuggest.WebSuggestions (Firefox Suggest (US only) > Suggestions from the web)
+### FirefoxSuggest.WebSuggestions (Firefox Suggest > Suggestions from the web)
 
 **OMA-URI:**
 
