@@ -600,6 +600,21 @@ Si cette stratégie est désactivée ou non configurée, tout site qui ne figure
       <string id="ScreenShare_Locked_Explain">Si cette stratégie est activée, les préférences de partage d’écran ne peuvent pas être modifiées par l’utilisateur.
 
 Si cette stratégie est désactivée ou non configurée, l’utilisateur peut modifier ses préférences de partage d’écran.</string>
+      <string id="Clipboard_group">Presse-papiers</string>
+      <string id="Clipboard_Allow_Explain">Si cette stratégie est activée, la lecture du presse-papiers est toujours autorisée pour les origines spécifiées.
+
+Si cette stratégie est désactivée ou non configurée, les demandes de lecture du presse-papiers suivent la stratégie par défaut.</string>
+      <string id="Clipboard_Block_Explain">Si cette stratégie est activée, la lecture du presse-papiers est bloquée pour les origines spécifiées.
+
+Si cette stratégie est désactivée ou non configurée, les demandes de lecture du presse-papiers suivent la stratégie par défaut.</string>
+      <string id="Clipboard_BlockNewRequests">Bloquer les nouvelles demandes de lecture du presse-papiers</string>
+      <string id="Clipboard_BlockNewRequests_Explain">Si cette stratégie est activée, les sites qui ne figurent pas dans la stratégie « Autoriser » ne peuvent pas demander la lecture du presse-papiers.
+
+Si cette stratégie est désactivée ou non configurée, tout site qui ne figure pas dans la stratégie « Bloquer » peut demander la lecture du presse-papiers.</string>
+      <string id="Clipboard_Locked">Ne pas autoriser la modification des préférences du presse-papiers</string>
+      <string id="Clipboard_Locked_Explain">Si cette stratégie est activée, les préférences du presse-papiers ne peuvent pas être modifiées par l’utilisateur.
+
+Si cette stratégie est désactivée ou non configurée, l’utilisateur peut modifier ses préférences du presse-papiers.</string>
       <string id="FirefoxHome">Personnaliser la page d’accueil de Firefox (déplacé)</string>
       <string id="FirefoxHome_Explain">Si cette stratégie est activée, vous pouvez choisir les sections affichées sur la page d'accueil de Firefox et empêcher l'utilisateur de les modifier.
 
