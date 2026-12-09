@@ -122,7 +122,7 @@
       <string id="PictureInPicture_group">Image dans l’image</string>
       <string id="ProxySettings_group">Paramètres Proxy</string>
       <string id="SecurityDevices_group">Périphériques de sécurité</string>
-      <string id="FirefoxSuggest_group">Firefox Suggest (États-Unis uniquement)</string>
+      <string id="FirefoxSuggest_group">Firefox Suggest</string>
       <string id="ContentAnalysis_group">Analyse de contenu (DLP)</string>
       <string id="InterceptionPoints_group">Points d’interception</string>
       <string id="InterceptionPoints_Clipboard_group">Presse-papiers</string>

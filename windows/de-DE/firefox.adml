@@ -122,7 +122,7 @@
       <string id="PictureInPicture_group">Bild in Bild</string>
       <string id="ProxySettings_group">Proxy</string>
       <string id="SecurityDevices_group">Sicherheitsmodule</string>
-      <string id="FirefoxSuggest_group">Firefox Suggest (nur USA)</string>
+      <string id="FirefoxSuggest_group">Firefox Suggest</string>
       <string id="ContentAnalysis_group">Verhinderung von Datenverlust (DLP)</string>
       <string id="InterceptionPoints_group">Abfangpunkte</string>
       <string id="InterceptionPoints_Clipboard_group">Zwischenablage</string>
