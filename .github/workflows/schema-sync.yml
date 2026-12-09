@@ -5,6 +5,12 @@ name: Schema sync
 # templates need updating -- some schema changes are internal-only. Review
 # the diff and close the PR if it doesn't require template work; merge it
 # once any needed ADMX/ADML changes have been made.
+#
+# The PR is opened with the gh CLI and the built-in GITHUB_TOKEN rather than a
+# third-party action. An earlier version used peter-evans/create-pull-request
+# and every scheduled run ended in startup_failure at 0s having created no job
+# at all, which is what GitHub does when an action is not on an allowed-actions
+# list. Keep this workflow to actions/* only.
 
 on:
   schedule:
@@ -22,6 +28,7 @@ jobs:
     permissions:
       contents: write
       pull-requests: write
+
     steps:
       - uses: actions/checkout@v4
 
@@ -32,23 +39,35 @@ jobs:
             https://raw.githubusercontent.com/mozilla-firefox/firefox/main/browser/components/enterprisepolicies/schemas/policies-schema.json \
             -o .schema-watch/policies-schema.json
 
-      - name: Create or update pull request if schema changed
-        uses: peter-evans/create-pull-request@v6
-        with:
-          branch: automation/schema-sync
-          commit-message: 'chore(schema): sync policies-schema.json from upstream'
-          title: 'Upstream policies-schema.json changed - review for ADMX/ADML updates'
-          body: |
-            Upstream `browser/components/enterprisepolicies/schemas/policies-schema.json`
-            has changed since the last cached copy at
-            `.schema-watch/policies-schema.json`.
+      - name: Open or update the pull request if the schema changed
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          BRANCH: automation/schema-sync
+        run: |
+          if git diff --quiet -- .schema-watch/policies-schema.json; then
+            echo "Schema unchanged since the last cached copy; nothing to do."
+            exit 0
+          fi
 
-            Review the diff for new, removed, or changed policies that may
-            need corresponding ADMX/ADML template work. Not every schema
-            change requires template updates - internal shape tweaks and
-            reordering can often be ignored.
+          echo "Schema changed:"
+          git diff --stat -- .schema-watch/policies-schema.json
 
-            Source: https://raw.githubusercontent.com/mozilla-firefox/firefox/main/browser/components/enterprisepolicies/schemas/policies-schema.json
-          labels: |
-            schema-sync
-            automated-pr
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git checkout -B "$BRANCH"
+          git add .schema-watch/policies-schema.json
+          git commit -m "chore(schema): sync policies-schema.json from upstream"
+
+          # Force-push: this branch is a rolling snapshot of upstream, so a
+          # leftover one from an earlier week is meant to be replaced. When a
+          # pull request is already open for it, the push updates that PR.
+          git push --force origin "$BRANCH"
+
+          if gh pr view "$BRANCH" --json number > /dev/null 2>&1; then
+            echo "A pull request for $BRANCH is already open; the push updated it."
+            exit 0
+          fi
+
+          gh pr create --base master --head "$BRANCH" \
+            --title "Upstream policies-schema.json changed - review for ADMX/ADML updates" \
+            --body-file .github/schema-sync-pr-body.md
