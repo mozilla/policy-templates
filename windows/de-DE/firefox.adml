@@ -95,6 +95,7 @@
       <string id="SUPPORTED_FF156_ONLY">Firefox 156 oder höher</string>
       <string id="SUPPORTED_FF157_ONLY">Firefox 157 oder höher</string>
       <string id="SUPPORTED_FF158_ONLY">Firefox 158 oder höher</string>
+      <string id="SUPPORTED_FF163_ONLY">Firefox 163 oder höher</string>
       <string id="firefox">Firefox</string>
       <string id="Permissions_group">Berechtigungen</string>
       <string id="Camera_group">Kamera</string>
