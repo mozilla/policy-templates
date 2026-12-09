@@ -600,6 +600,21 @@ If this policy is disabled or not configured, any site that is not in the Block 
       <string id="ScreenShare_Locked_Explain">If this policy is enabled, screen sharing preferences cannot be changed by the user.
 
 If this policy is disabled or not configured, the user can change their screen sharing preferences.</string>
+      <string id="Clipboard_group">Clipboard</string>
+      <string id="Clipboard_Allow_Explain">If this policy is enabled, reading from the clipboard is always allowed for the origins indicated.
+
+If this policy is disabled or not configured, clipboard requests follow the default policy.</string>
+      <string id="Clipboard_Block_Explain">If this policy is enabled, reading from the clipboard is blocked for the origins indicated.
+
+If this policy is disabled or not configured, clipboard requests follow the default policy.</string>
+      <string id="Clipboard_BlockNewRequests">Block new requests asking to read the clipboard</string>
+      <string id="Clipboard_BlockNewRequests_Explain">If this policy is enabled, sites that are not in the Allow policy will not be allowed to ask permission to read the clipboard.
+
+If this policy is disabled or not configured, any site that is not in the Block policy can ask permission to read the clipboard.</string>
+      <string id="Clipboard_Locked">Do not allow clipboard preferences to be changed</string>
+      <string id="Clipboard_Locked_Explain">If this policy is enabled, clipboard preferences cannot be changed by the user.
+
+If this policy is disabled or not configured, the user can change their clipboard preferences.</string>
       <string id="FirefoxHome">Customize Firefox Home (Moved to category)</string>
       <string id="FirefoxHome_Explain">If this policy is enabled, you can choose the sections displayed on Firefox Home and prevent the user from changing them.
 

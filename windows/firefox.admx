@@ -158,6 +158,9 @@
     <category displayName="$(string.ScreenShare_group)" name="ScreenShare">
       <parentCategory ref="Permissions"/>
     </category>
+    <category displayName="$(string.Clipboard_group)" name="Clipboard">
+      <parentCategory ref="Permissions"/>
+    </category>
     <category displayName="$(string.Preferences_group)" name="Preferences">
       <parentCategory ref="firefox"/>
     </category>
@@ -832,6 +835,40 @@
     <policy name="ScreenShare_Locked" class="Both" displayName="$(string.ScreenShare_Locked)" explainText="$(string.ScreenShare_Locked_Explain)" key="Software\Policies\Mozilla\Firefox\Permissions\ScreenShare" valueName="Locked">
       <parentCategory ref="ScreenShare"/>
       <supportedOn ref="SUPPORTED_FF142"/>
+      <enabledValue>
+        <decimal value="1"/>
+      </enabledValue>
+      <disabledValue>
+        <decimal value="0"/>
+      </disabledValue>
+    </policy>
+    <policy name="Clipboard_Allow" class="Both" displayName="$(string.Allow)" explainText="$(string.Clipboard_Allow_Explain)" key="Software\Policies\Mozilla\Firefox\Permissions" presentation="$(presentation.Permissions)">
+      <parentCategory ref="Clipboard"/>
+      <supportedOn ref="SUPPORTED_FF163_ONLY"/>
+      <elements>
+        <list id="Permissions" key="Software\Policies\Mozilla\Firefox\Permissions\Clipboard\Allow" valuePrefix=""/>
+      </elements>
+    </policy>
+    <policy name="Clipboard_Block" class="Both" displayName="$(string.Block)" explainText="$(string.Clipboard_Block_Explain)" key="Software\Policies\Mozilla\Firefox\Permissions" presentation="$(presentation.Permissions)">
+      <parentCategory ref="Clipboard"/>
+      <supportedOn ref="SUPPORTED_FF163_ONLY"/>
+      <elements>
+        <list id="Permissions" key="Software\Policies\Mozilla\Firefox\Permissions\Clipboard\Block" valuePrefix=""/>
+      </elements>
+    </policy>
+    <policy name="Clipboard_BlockNewRequests" class="Both" displayName="$(string.Clipboard_BlockNewRequests)" explainText="$(string.Clipboard_BlockNewRequests_Explain)" key="Software\Policies\Mozilla\Firefox\Permissions\Clipboard" valueName="BlockNewRequests">
+      <parentCategory ref="Clipboard"/>
+      <supportedOn ref="SUPPORTED_FF163_ONLY"/>
+      <enabledValue>
+        <decimal value="1"/>
+      </enabledValue>
+      <disabledValue>
+        <decimal value="0"/>
+      </disabledValue>
+    </policy>
+    <policy name="Clipboard_Locked" class="Both" displayName="$(string.Clipboard_Locked)" explainText="$(string.Clipboard_Locked_Explain)" key="Software\Policies\Mozilla\Firefox\Permissions\Clipboard" valueName="Locked">
+      <parentCategory ref="Clipboard"/>
+      <supportedOn ref="SUPPORTED_FF163_ONLY"/>
       <enabledValue>
         <decimal value="1"/>
       </enabledValue>
