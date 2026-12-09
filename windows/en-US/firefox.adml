@@ -180,6 +180,10 @@ If this policy is enabled or not configured, authentication preferences cannot b
       <string id="Authentication_PrivateBrowsing_Explain">If this policy is enabled, integrated authentication is used in private browsing.
 
 If this policy is disabled or not configured, integrated authentication is not used in private browsing.</string>
+      <string id="Authentication_DisabledSchemes">Disabled authentication schemes</string>
+      <string id="Authentication_DisabledSchemes_Explain">If this policy is enabled, the HTTP authentication schemes listed are disabled. Valid entries are basic, digest, ntlm and negotiate.
+
+If this policy is disabled or not configured, all authentication schemes are available.</string>
       <string id="BlockAboutAddons">Block Add-ons Manager</string>
       <string id="BlockAboutAddons_Explain">If this policy is enabled, the user cannot access the Add-ons Manager or about:addons.
 

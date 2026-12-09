@@ -181,6 +181,10 @@
       <string id="Authentication_PrivateBrowsing_Explain">Если эта политика включена, в режиме приватного просмотра используется встроенная проверка подлинности.
 
 Если эта политика отключена или не настроена, встроенная проверка подлинности не используется в режиме приватного просмотра.</string>
+      <string id="Authentication_DisabledSchemes">Отключённые схемы аутентификации</string>
+      <string id="Authentication_DisabledSchemes_Explain">Если эта политика включена, перечисленные схемы HTTP-аутентификации отключены. Допустимые записи: basic, digest, ntlm и negotiate.
+
+Если эта политика отключена или не настроена, доступны все схемы аутентификации.</string>
       <string id="BlockAboutAddons">Блокировка менеджера дополнений (about:addons)</string>
       <string id="BlockAboutAddons_Explain">Если эта политика включена, пользователь не может получить доступ к менеджеру дополнений или к about:addons.
 

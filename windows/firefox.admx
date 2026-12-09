@@ -352,6 +352,13 @@
         <decimal value="0"/>
       </disabledValue>
     </policy>
+    <policy name="Authentication_DisabledSchemes" class="Both" displayName="$(string.Authentication_DisabledSchemes)" key="Software\Policies\Mozilla\Firefox\Authentication\DisabledSchemes" explainText="$(string.Authentication_DisabledSchemes_Explain)" presentation="$(presentation.Authentication)">
+      <parentCategory ref="Authentication"/>
+      <supportedOn ref="SUPPORTED_FF163_ONLY"/>
+      <elements>
+        <list id="Authentication" key="Software\Policies\Mozilla\Firefox\Authentication\DisabledSchemes" valuePrefix=""/>
+      </elements>
+    </policy>
     <policy name="BlockAboutAddons" class="Both" displayName="$(string.BlockAboutAddons)" explainText="$(string.BlockAboutAddons_Explain)" key="Software\Policies\Mozilla\Firefox" valueName="BlockAboutAddons">
       <parentCategory ref="firefox"/>
       <supportedOn ref="SUPPORTED_FF60"/>
