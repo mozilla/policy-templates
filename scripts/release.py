@@ -202,8 +202,9 @@ def main():
     git('tag', '-m', tag, tag)
     git('push', 'origin', tag)
     print('\nPushed %s. Watch the run:\n  %s' % (tag, ACTIONS_URL))
-    print('\nDo not merge anything until it finishes. When the draft release appears,\n'
-          'set its title and notes, then publish.')
+    print('\nDo not merge anything until it finishes - the workflow pushes its version-bump\n'
+          'commit to master, and a merge landing first makes that push non-fast-forward.\n'
+          'The draft release gets its title and notes automatically; review and publish.')
     return 0
 
 
