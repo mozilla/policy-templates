@@ -51,7 +51,8 @@
         "NTLM": true | false
       },
       "Locked": true | false,
-      "PrivateBrowsing": true | false
+      "PrivateBrowsing": true | false,
+      "DisabledSchemes": ["basic", "digest", "ntlm", "negotiate"]
     },
     "AutoLaunchProtocolsFromOrigins": [{
       "protocol": "zoommtg",
