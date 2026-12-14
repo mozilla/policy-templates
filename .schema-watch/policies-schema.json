@@ -1,15 +1,15 @@
 {
   "$schema": "http://json-schema.org/draft-07/schema#",
-  "$comment": "Validation uses standard JSON Schema. Before validating, Firefox normalizes platform input in PolicySchemaValidator.sys.mjs: a value delivered as a JSON string is parsed where contentMediaType is application/json, and 0/1 integers become booleans. After validation, strings with format uri become URL objects, and a list entry that fails validation is dropped and logged rather than discarding the whole policy.",
+  "$comment": "Validation uses standard JSON Schema. Before validating, Firefox normalizes platform input in PolicySchemaValidator.sys.mjs: a value delivered as a JSON string is parsed where contentMediaType is application/json, and 0/1 integers become booleans. After validation, strings with format moz-url (any string the WHATWG URL parser accepts) become URL objects, and a list entry that fails validation is dropped and logged rather than discarding the whole policy.",
   "definitions": {
-    "url": { "type": "string", "format": "uri" },
+    "url": { "type": "string", "format": "moz-url" },
     "urlOrEmpty": {
       "type": "string",
-      "anyOf": [{ "format": "uri" }, { "maxLength": 0 }]
+      "anyOf": [{ "format": "moz-url" }, { "maxLength": 0 }]
     },
     "origin": {
       "type": "string",
-      "format": "uri",
+      "format": "moz-url",
       "pattern": "^([Ff][Ii][Ll][Ee]://.*|[Hh][Tt][Tt][Pp][Ss]?://[^/]+/?)$"
     }
   },
@@ -23,7 +23,8 @@
         "firefox_esr": { "version_added": "68" },
         "firefox_enterprise": { "version_added": "149" }
       },
-      "description": "Allow WebExtensions to configure policy.",
+      "x-restart-required": true,
+      "description": "Provide configuration to WebExtensions, which they can read through the `storage.managed` API.",
       "examples": [
         {
           "Extensions": {
@@ -66,7 +67,8 @@
         "firefox_esr": { "version_added": "153" },
         "firefox_enterprise": { "version_added": "149.0.2" }
       },
-      "description": "Controls access to AI features: Translations, PDF alt text generation, smart tab groups, display summaries in link previews, AI chatbot in the sidebar and smart windows. The `Default` value applies to all AI features, unless overridden by a specific feature.",
+      "x-restart-required": true,
+      "description": "Controls access to AI features: Translations, PDF alt text generation, smart tab groups, display summaries in link previews, AI chatbot in the sidebar, smart windows, on-device speech recognition and custom widgets. The `Default` value applies to all AI features, unless overridden by a specific feature.",
       "examples": [
         {
           "Default": {
@@ -85,7 +87,18 @@
           "properties": {
             "Value": {
               "type": "string",
-              "enum": ["available", "blocked"]
+              "oneOf": [
+                {
+                  "const": "available",
+                  "title": "Available",
+                  "description": "The feature is on and available to users."
+                },
+                {
+                  "const": "blocked",
+                  "title": "Blocked",
+                  "description": "The feature is off and unavailable to users."
+                }
+              ]
             },
             "Locked": {
               "type": "boolean"
@@ -97,7 +110,18 @@
           "properties": {
             "Value": {
               "type": "string",
-              "enum": ["available", "blocked"]
+              "oneOf": [
+                {
+                  "const": "available",
+                  "title": "Available",
+                  "description": "The feature is on and available to users."
+                },
+                {
+                  "const": "blocked",
+                  "title": "Blocked",
+                  "description": "The feature is off and unavailable to users."
+                }
+              ]
             },
             "Locked": {
               "type": "boolean"
@@ -109,7 +133,18 @@
           "properties": {
             "Value": {
               "type": "string",
-              "enum": ["available", "blocked"]
+              "oneOf": [
+                {
+                  "const": "available",
+                  "title": "Available",
+                  "description": "The feature is on and available to users."
+                },
+                {
+                  "const": "blocked",
+                  "title": "Blocked",
+                  "description": "The feature is off and unavailable to users."
+                }
+              ]
             },
             "Locked": {
               "type": "boolean"
@@ -121,7 +156,18 @@
           "properties": {
             "Value": {
               "type": "string",
-              "enum": ["available", "blocked"]
+              "oneOf": [
+                {
+                  "const": "available",
+                  "title": "Available",
+                  "description": "The feature is on and available to users."
+                },
+                {
+                  "const": "blocked",
+                  "title": "Blocked",
+                  "description": "The feature is off and unavailable to users."
+                }
+              ]
             },
             "Locked": {
               "type": "boolean"
@@ -133,7 +179,18 @@
           "properties": {
             "Value": {
               "type": "string",
-              "enum": ["available", "blocked"]
+              "oneOf": [
+                {
+                  "const": "available",
+                  "title": "Available",
+                  "description": "The feature is on and available to users."
+                },
+                {
+                  "const": "blocked",
+                  "title": "Blocked",
+                  "description": "The feature is off and unavailable to users."
+                }
+              ]
             },
             "Locked": {
               "type": "boolean"
@@ -145,7 +202,18 @@
           "properties": {
             "Value": {
               "type": "string",
-              "enum": ["available", "blocked"]
+              "oneOf": [
+                {
+                  "const": "available",
+                  "title": "Available",
+                  "description": "The feature is on and available to users."
+                },
+                {
+                  "const": "blocked",
+                  "title": "Blocked",
+                  "description": "The feature is off and unavailable to users."
+                }
+              ]
             },
             "Locked": {
               "type": "boolean"
@@ -157,7 +225,58 @@
           "properties": {
             "Value": {
               "type": "string",
+              "oneOf": [
+                {
+                  "const": "available",
+                  "title": "Available",
+                  "description": "The feature is on and available to users."
+                },
+                {
+                  "const": "blocked",
+                  "title": "Blocked",
+                  "description": "The feature is off and unavailable to users."
+                }
+              ]
+            },
+            "Locked": {
+              "type": "boolean"
+            }
+          }
+        },
+        "SpeechRecognition": {
+          "type": "object",
+          "properties": {
+            "Value": {
+              "type": "string",
               "enum": ["available", "blocked"]
+            },
+            "Locked": {
+              "type": "boolean"
+            }
+          }
+        },
+        "CustomWidgets": {
+          "type": "object",
+          "x-compatibility": {
+            "firefox": { "version_added": "162" },
+            "firefox_esr": { "version_added": false },
+            "firefox_enterprise": { "version_added": "162" }
+          },
+          "properties": {
+            "Value": {
+              "type": "string",
+              "oneOf": [
+                {
+                  "const": "available",
+                  "title": "Available",
+                  "description": "The feature is on and available to users."
+                },
+                {
+                  "const": "blocked",
+                  "title": "Blocked",
+                  "description": "The feature is off and unavailable to users."
+                }
+              ]
             },
             "Locked": {
               "type": "boolean"
@@ -175,6 +294,7 @@
         "firefox_esr": { "version_added": "78.11.0" },
         "firefox_enterprise": { "version_added": "149" }
       },
+      "x-restart-required": true,
       "description": "Define domains allowed to access Google Workspace.",
       "examples": ["managedfirefox.com,example.com"]
     },
@@ -187,6 +307,7 @@
         "firefox_esr": { "version_added": "128" },
         "firefox_enterprise": { "version_added": "149" }
       },
+      "x-restart-required": true,
       "description": "Enable or disable file selection dialogs.",
       "examples": [false]
     },
@@ -197,8 +318,9 @@
       "x-compatibility": {
         "firefox": { "version_added": "75" },
         "firefox_esr": { "version_added": "68.7.0" },
-        "firefox_enterprise": { "version_added": false }
+        "firefox_enterprise": { "version_added": "149" }
       },
+      "x-restart-required": true,
       "description": "Enable or disable automatic application update.",
       "examples": [false]
     },
@@ -211,6 +333,7 @@
         "firefox_esr": { "version_added": "102" },
         "firefox_enterprise": { "version_added": "149" }
       },
+      "x-restart-required": true,
       "description": "Prevent Firefox from being updated beyond the specified version.",
       "examples": ["106."]
     },
@@ -220,8 +343,9 @@
       "x-compatibility": {
         "firefox": { "version_added": "62" },
         "firefox_esr": { "version_added": "60.2.0" },
-        "firefox_enterprise": { "version_added": false }
+        "firefox_enterprise": { "version_added": "149" }
       },
+      "x-restart-required": true,
       "description": "Change the URL for application update if you are providing Firefox updates from a custom update server.",
       "examples": ["https://yoursite.com"],
       "$ref": "#/definitions/url"
@@ -235,7 +359,8 @@
         "firefox_esr": { "version_added": "60" },
         "firefox_enterprise": { "version_added": "149" }
       },
-      "description": "Configure sites that support integrated authentication.",
+      "x-restart-required": true,
+      "description": "Configure sites that support integrated authentication, and which HTTP authentication schemes are disabled.",
       "examples": [
         {
           "SPNEGO": ["mydomain.com", "https://myotherdomain.com"],
@@ -250,7 +375,8 @@
             "NTLM": true
           },
           "Locked": true,
-          "PrivateBrowsing": true
+          "PrivateBrowsing": true,
+          "DisabledSchemes": ["basic"]
         }
       ],
       "properties": {
@@ -274,6 +400,11 @@
         },
         "AllowNonFQDN": {
           "type": "object",
+          "x-compatibility": {
+            "firefox": { "version_added": "62" },
+            "firefox_esr": { "version_added": "60.2.0" },
+            "firefox_enterprise": { "version_added": "149" }
+          },
           "properties": {
             "SPNEGO": {
               "type": "boolean"
@@ -286,6 +417,11 @@
         },
         "AllowProxies": {
           "type": "object",
+          "x-compatibility": {
+            "firefox": { "version_added": "70" },
+            "firefox_esr": { "version_added": "68.2.0" },
+            "firefox_enterprise": { "version_added": "149" }
+          },
           "properties": {
             "SPNEGO": {
               "type": "boolean"
@@ -297,10 +433,32 @@
           }
         },
         "Locked": {
-          "type": "boolean"
+          "type": "boolean",
+          "x-compatibility": {
+            "firefox": { "version_added": "71" },
+            "firefox_esr": { "version_added": "68.3.0" },
+            "firefox_enterprise": { "version_added": "149" }
+          }
         },
         "PrivateBrowsing": {
-          "type": "boolean"
+          "type": "boolean",
+          "x-compatibility": {
+            "firefox": { "version_added": "77" },
+            "firefox_esr": { "version_added": "68.9.0" },
+            "firefox_enterprise": { "version_added": "149" }
+          }
+        },
+        "DisabledSchemes": {
+          "type": "array",
+          "x-compatibility": {
+            "firefox": { "version_added": "162" },
+            "firefox_esr": { "version_added": false },
+            "firefox_enterprise": { "version_added": "162" }
+          },
+          "items": {
+            "type": "string",
+            "enum": ["basic", "digest", "ntlm", "negotiate"]
+          }
         }
       }
     },
@@ -313,6 +471,7 @@
         "firefox_esr": { "version_added": "115.10.0" },
         "firefox_enterprise": { "version_added": "149" }
       },
+      "x-restart-required": true,
       "description": "Enables or disables autofill for addresses.",
       "examples": [false]
     },
@@ -325,6 +484,7 @@
         "firefox_esr": { "version_added": "115.10.0" },
         "firefox_enterprise": { "version_added": "149" }
       },
+      "x-restart-required": true,
       "description": "Enables or disables autofill for payment methods.",
       "examples": [false]
     },
@@ -337,6 +497,7 @@
         "firefox_esr": { "version_added": "78.12.0" },
         "firefox_enterprise": { "version_added": "149" }
       },
+      "x-restart-required": true,
       "description": "Define a list of external protocols that can be used from listed origins without prompting the user.",
       "examples": [
         [
@@ -368,8 +529,10 @@
       "x-compatibility": {
         "firefox": { "version_added": "90" },
         "firefox_esr": { "version_added": "91" },
-        "firefox_enterprise": { "version_added": "149" }
+        "firefox_enterprise": { "version_added": "149" },
+        "notes": "Only applicable to Windows."
       },
+      "x-restart-required": true,
       "description": "Enable or disable automatic application update in the background, when the application is not running.",
       "examples": [false]
     },
@@ -382,7 +545,8 @@
         "firefox_esr": { "version_added": "60" },
         "firefox_enterprise": { "version_added": "149" }
       },
-      "description": "Block access to the Add-ons Manager ('about:addons').",
+      "x-restart-required": true,
+      "description": "Block access to the Add-ons Manager (about:addons).",
       "examples": [true]
     },
 
@@ -394,7 +558,8 @@
         "firefox_esr": { "version_added": "60" },
         "firefox_enterprise": { "version_added": "149" }
       },
-      "description": "Block access to 'about:config'.",
+      "x-restart-required": false,
+      "description": "Block access to Advanced Preferences (about:config).",
       "examples": [true]
     },
 
@@ -406,7 +571,8 @@
         "firefox_esr": { "version_added": "60" },
         "firefox_enterprise": { "version_added": false }
       },
-      "description": "Block access to About Profiles ('about:profiles').",
+      "x-restart-required": true,
+      "description": "Block access to About Profiles (about:profiles).",
       "examples": [true]
     },
 
@@ -418,7 +584,8 @@
         "firefox_esr": { "version_added": "60" },
         "firefox_enterprise": { "version_added": "149" }
       },
-      "description": "Block access to Troubleshooting Information ('about:support').",
+      "x-restart-required": false,
+      "description": "Block access to Troubleshooting Information (about:support).",
       "examples": [true]
     },
 
@@ -428,8 +595,9 @@
       "x-compatibility": {
         "firefox": { "version_added": "60" },
         "firefox_esr": { "version_added": "60" },
-        "firefox_enterprise": { "version_added": "149" }
+        "firefox_enterprise": { "version_added": false }
       },
+      "x-restart-required": true,
       "description": "Add bookmarks in either the bookmarks toolbar or menu. Use 'ManagedBookmarks' instead.",
       "examples": [
         [
@@ -455,7 +623,18 @@
 
           "Placement": {
             "type": "string",
-            "enum": ["toolbar", "menu"]
+            "oneOf": [
+              {
+                "const": "toolbar",
+                "title": "Bookmarks toolbar",
+                "description": "Add the bookmark to the bookmarks toolbar."
+              },
+              {
+                "const": "menu",
+                "title": "Bookmarks menu",
+                "description": "Add the bookmark to the bookmarks menu."
+              }
+            ]
           },
 
           "Folder": {
@@ -474,6 +653,7 @@
         "firefox_esr": { "version_added": "153" },
         "firefox_enterprise": { "version_added": "149" }
       },
+      "x-restart-required": true,
       "description": "Disable backup or restore of profile data.",
       "examples": [
         {
@@ -499,6 +679,7 @@
         "firefox_esr": { "version_added": "60.7.0" },
         "firefox_enterprise": { "version_added": "149" }
       },
+      "x-restart-required": true,
       "description": "Enable or disable the detection of captive portals.",
       "examples": [false]
     },
@@ -511,6 +692,7 @@
         "firefox_esr": { "version_added": "60" },
         "firefox_enterprise": { "version_added": "149" }
       },
+      "x-restart-required": true,
       "description": "Install and manage certificates.",
       "examples": [
         {
@@ -520,13 +702,63 @@
       ],
       "properties": {
         "ImportEnterpriseRoots": {
-          "type": "boolean"
+          "type": "boolean",
+          "x-compatibility": {
+            "notes": "macOS support was added in Firefox 63 / Firefox ESR 68."
+          }
         },
         "Install": {
           "type": "array",
+          "x-compatibility": {
+            "firefox": { "version_added": "64" },
+            "firefox_esr": { "version_added": "60.4.0" },
+            "firefox_enterprise": { "version_added": "149" }
+          },
           "items": {
             "type": "string"
           }
+        }
+      }
+    },
+
+    "ClearOnShutdown": {
+      "type": ["boolean", "object"],
+      "x-category": "Local data storage",
+      "x-compatibility": {
+        "firefox": { "version_added": "158" },
+        "firefox_esr": { "version_added": false },
+        "firefox_enterprise": { "version_added": "158" }
+      },
+      "x-restart-required": true,
+      "description": "Clear browsing data when the browser closes. Only the named categories are enforced.",
+      "examples": [
+        false,
+        {
+          "BrowsingHistoryAndDownloads": true,
+          "CookiesAndStorage": true,
+          "Cache": true,
+          "Exceptions": ["https://example.com"]
+        }
+      ],
+      "properties": {
+        "BrowsingHistoryAndDownloads": {
+          "type": "boolean"
+        },
+        "CookiesAndStorage": {
+          "type": "boolean"
+        },
+        "Cache": {
+          "type": "boolean"
+        },
+        "FormData": {
+          "type": "boolean"
+        },
+        "SiteSettings": {
+          "type": "boolean"
+        },
+        "Exceptions": {
+          "type": "array",
+          "items": { "$ref": "#/definitions/origin" }
         }
       }
     },
@@ -539,8 +771,22 @@
         "firefox_esr": { "version_added": false },
         "firefox_enterprise": { "version_added": "154" }
       },
+      "x-restart-required": true,
       "description": "Enable the CNSA 2.0 ML-KEM-1024 key agreement for TLS.",
       "examples": [true]
+    },
+
+    "CompressionDictionaryTransportEnabled": {
+      "type": "boolean",
+      "x-category": "Network security",
+      "x-compatibility": {
+        "firefox": { "version_added": "162" },
+        "firefox_esr": { "version_added": false },
+        "firefox_enterprise": { "version_added": "162" }
+      },
+      "x-restart-required": false,
+      "description": "Enable or disable HTTP compression dictionaries (the dcb and dcz content encodings). If enabled, dictionaries are also used on connections whose certificates were issued by a non-built-in root, such as those intercepted by enterprise TLS inspection. If unset, dictionaries are only stored from connections using built-in roots.",
+      "examples": [false]
     },
 
     "Containers": {
@@ -551,6 +797,7 @@
         "firefox_esr": { "version_added": "115" },
         "firefox_enterprise": { "version_added": "149" }
       },
+      "x-restart-required": true,
       "description": "Set policies related to Multi-Account Containers.",
       "examples": [
         {
@@ -574,35 +821,36 @@
               },
               "icon": {
                 "type": "string",
-                "enum": [
-                  "fingerprint",
-                  "briefcase",
-                  "dollar",
-                  "cart",
-                  "vacation",
-                  "gift",
-                  "food",
-                  "fruit",
-                  "pet",
-                  "tree",
-                  "chill",
-                  "circle",
-                  "fence"
+                "oneOf": [
+                  { "const": "fingerprint", "title": "Fingerprint" },
+                  { "const": "briefcase", "title": "Briefcase" },
+                  { "const": "dollar", "title": "Dollar sign" },
+                  { "const": "cart", "title": "Shopping cart" },
+                  { "const": "vacation", "title": "Vacation" },
+                  { "const": "gift", "title": "Gift" },
+                  { "const": "food", "title": "Food" },
+                  { "const": "fruit", "title": "Fruit" },
+                  { "const": "pet", "title": "Pet" },
+                  { "const": "tree", "title": "Tree" },
+                  { "const": "chill", "title": "Chill" },
+                  { "const": "circle", "title": "Dot" },
+                  { "const": "fence", "title": "Fence" },
+                  { "const": "robot", "title": "Robot" }
                 ]
               },
               "color": {
                 "type": "string",
-                "enum": [
-                  "blue",
-                  "cyan",
-                  "green",
-                  "yellow",
-                  "orange",
-                  "red",
-                  "pink",
-                  "purple",
-                  "violet",
-                  "gray"
+                "oneOf": [
+                  { "const": "blue", "title": "Blue" },
+                  { "const": "cyan", "title": "Cyan" },
+                  { "const": "green", "title": "Green" },
+                  { "const": "yellow", "title": "Yellow" },
+                  { "const": "orange", "title": "Orange" },
+                  { "const": "red", "title": "Red" },
+                  { "const": "pink", "title": "Pink" },
+                  { "const": "purple", "title": "Purple" },
+                  { "const": "violet", "title": "Violet" },
+                  { "const": "gray", "title": "Gray" }
                 ]
               }
             },
@@ -620,6 +868,7 @@
         "firefox_esr": { "version_added": "128" },
         "firefox_enterprise": { "version_added": "149" }
       },
+      "x-restart-required": false,
       "description": "Configure Firefox to use an agent for Data Loss Prevention (DLP) that is compatible with the Google Chrome Content Analysis Connector Agent SDK.",
       "examples": [
         {
@@ -634,6 +883,10 @@
           "InterceptionPoints": {
             "Clipboard": {
               "Enabled": true,
+              "PlainTextOnly": true
+            },
+            "ClipboardCopy": {
+              "Enabled": false,
               "PlainTextOnly": true
             },
             "Download": {
@@ -711,8 +964,29 @@
                 }
               }
             },
+            "ClipboardCopy": {
+              "type": "object",
+              "x-compatibility": {
+                "firefox": { "version_added": "158" },
+                "firefox_esr": { "version_added": false },
+                "firefox_enterprise": { "version_added": "158" }
+              },
+              "properties": {
+                "Enabled": {
+                  "type": "boolean"
+                },
+                "PlainTextOnly": {
+                  "type": "boolean"
+                }
+              }
+            },
             "Download": {
               "type": "object",
+              "x-compatibility": {
+                "firefox": { "version_added": "141" },
+                "firefox_esr": { "version_added": "140.2.0" },
+                "firefox_enterprise": { "version_added": "149" }
+              },
               "properties": {
                 "Enabled": {
                   "type": "boolean"
@@ -759,6 +1033,7 @@
         "firefox_esr": { "version_added": "60" },
         "firefox_enterprise": { "version_added": "149" }
       },
+      "x-restart-required": false,
       "description": "Configure cookie preferences.",
       "examples": [
         {
@@ -773,11 +1048,19 @@
       "properties": {
         "Allow": {
           "type": "array",
+          "x-compatibility": {
+            "notes": "From Firefox 154, using `Allow` to exempt sites from clearing on shutdown is deprecated. Use `SanitizeOnShutdown` `Exceptions` instead."
+          },
           "items": { "$ref": "#/definitions/origin" }
         },
 
         "AllowSession": {
           "type": "array",
+          "x-compatibility": {
+            "firefox": { "version_added": "79" },
+            "firefox_esr": { "version_added": "78.1.0" },
+            "firefox_enterprise": { "version_added": "149" }
+          },
           "items": { "$ref": "#/definitions/origin" }
         },
 
@@ -792,11 +1075,32 @@
 
         "AcceptThirdParty": {
           "type": "string",
-          "enum": ["always", "never", "from-visited"]
+          "oneOf": [
+            {
+              "const": "always",
+              "title": "Always",
+              "description": "Accept all third-party cookies."
+            },
+            {
+              "const": "never",
+              "title": "Never",
+              "description": "Reject all third-party cookies."
+            },
+            {
+              "const": "from-visited",
+              "title": "From visited sites only",
+              "description": "Accept third-party cookies only from sites the user has visited."
+            }
+          ]
         },
 
         "RejectTracker": {
-          "type": "boolean"
+          "type": "boolean",
+          "x-compatibility": {
+            "firefox": { "version_added": "63" },
+            "firefox_esr": { "version_added": "68" },
+            "firefox_enterprise": { "version_added": "149" }
+          }
         },
 
         "ExpireAtSessionEnd": {
@@ -809,27 +1113,95 @@
 
         "Behavior": {
           "type": "string",
-          "enum": [
-            "accept",
-            "reject-foreign",
-            "reject",
-            "limit-foreign",
-            "reject-tracker",
-            "reject-tracker-and-partition-foreign",
-            "partition-foreign"
+          "x-compatibility": {
+            "firefox": { "version_added": "95" },
+            "firefox_esr": { "version_added": "91.4.0" },
+            "firefox_enterprise": { "version_added": "149" },
+            "notes": "`partition-foreign` was added in Firefox 153 / Firefox ESR 153, replacing `reject-tracker-and-partition-foreign`, which is deprecated."
+          },
+          "oneOf": [
+            {
+              "const": "accept",
+              "title": "Accept all cookies",
+              "description": "Accept cookies from every site, including third parties."
+            },
+            {
+              "const": "reject-foreign",
+              "title": "Reject third-party cookies",
+              "description": "Reject every cookie set by a third party."
+            },
+            {
+              "const": "reject",
+              "title": "Reject all cookies",
+              "description": "Reject cookies from every site."
+            },
+            {
+              "const": "limit-foreign",
+              "title": "Third-party cookies from visited sites only",
+              "description": "Reject third-party cookies except from sites the user has visited."
+            },
+            {
+              "const": "reject-tracker",
+              "title": "Reject known trackers",
+              "description": "Reject cookies set by sites identified as trackers."
+            },
+            {
+              "const": "reject-tracker-and-partition-foreign",
+              "title": "Reject known trackers and partition third-party cookies",
+              "description": "Reject cookies from known trackers and confine the remaining third-party cookies to the site that set them. This is Total Cookie Protection."
+            },
+            {
+              "const": "partition-foreign",
+              "title": "Partition third-party cookies",
+              "description": "Confine third-party cookies to the site that set them."
+            }
           ]
         },
 
         "BehaviorPrivateBrowsing": {
           "type": "string",
-          "enum": [
-            "accept",
-            "reject-foreign",
-            "reject",
-            "limit-foreign",
-            "reject-tracker",
-            "reject-tracker-and-partition-foreign",
-            "partition-foreign"
+          "x-compatibility": {
+            "firefox": { "version_added": "95" },
+            "firefox_esr": { "version_added": "91.4.0" },
+            "firefox_enterprise": { "version_added": "149" },
+            "notes": "`partition-foreign` was added in Firefox 153 / Firefox ESR 153, replacing `reject-tracker-and-partition-foreign`, which is deprecated."
+          },
+          "oneOf": [
+            {
+              "const": "accept",
+              "title": "Accept all cookies",
+              "description": "Accept cookies from every site, including third parties."
+            },
+            {
+              "const": "reject-foreign",
+              "title": "Reject third-party cookies",
+              "description": "Reject every cookie set by a third party."
+            },
+            {
+              "const": "reject",
+              "title": "Reject all cookies",
+              "description": "Reject cookies from every site."
+            },
+            {
+              "const": "limit-foreign",
+              "title": "Third-party cookies from visited sites only",
+              "description": "Reject third-party cookies except from sites the user has visited."
+            },
+            {
+              "const": "reject-tracker",
+              "title": "Reject known trackers",
+              "description": "Reject cookies set by sites identified as trackers."
+            },
+            {
+              "const": "reject-tracker-and-partition-foreign",
+              "title": "Reject known trackers and partition third-party cookies",
+              "description": "Reject cookies from known trackers and confine the remaining third-party cookies to the site that set them. This is Total Cookie Protection."
+            },
+            {
+              "const": "partition-foreign",
+              "title": "Partition third-party cookies",
+              "description": "Confine third-party cookies to the site that set them."
+            }
           ]
         }
       }
@@ -840,9 +1212,10 @@
       "x-category": "Startup",
       "x-compatibility": {
         "firefox": { "version_added": "154" },
-        "firefox_esr": { "version_added": false },
+        "firefox_esr": { "version_added": "153.1" },
         "firefox_enterprise": { "version_added": "154" }
       },
+      "x-restart-required": true,
       "description": "Control whether the user can set Firefox as the default browser. If set to false, the default browser check is disabled and the controls for setting Firefox as the default browser are removed from the preferences.",
       "examples": [false]
     },
@@ -855,6 +1228,7 @@
         "firefox_esr": { "version_added": "68" },
         "firefox_enterprise": { "version_added": "149" }
       },
+      "x-restart-required": true,
       "description": "Set the default download directory.",
       "examples": ["${home}/Downloads"]
     },
@@ -867,9 +1241,21 @@
         "firefox_esr": { "version_added": "153" },
         "firefox_enterprise": { "version_added": "151" }
       },
+      "x-restart-required": true,
       "description": "Set the default permission for websites requesting access to serial ports through the Web Serial API.",
       "examples": [2, 3],
-      "enum": [2, 3]
+      "oneOf": [
+        {
+          "const": 2,
+          "title": "Block serial port access",
+          "description": "No site may access serial ports, and users cannot allow it."
+        },
+        {
+          "const": 3,
+          "title": "Ask when a site requests access",
+          "description": "Sites may request access to a serial port and the user is prompted. Users can turn access off."
+        }
+      ]
     },
 
     "DisableAccounts": {
@@ -880,6 +1266,7 @@
         "firefox_esr": { "version_added": "128" },
         "firefox_enterprise": { "version_added": false }
       },
+      "x-restart-required": true,
       "description": "Disable account-based services, including sync.",
       "examples": [true]
     },
@@ -890,8 +1277,9 @@
       "x-compatibility": {
         "firefox": { "version_added": "60" },
         "firefox_esr": { "version_added": "60" },
-        "firefox_enterprise": { "version_added": false }
+        "firefox_enterprise": { "version_added": "149" }
       },
+      "x-restart-required": true,
       "description": "Turn off application updates within Firefox.",
       "examples": [true]
     },
@@ -904,6 +1292,7 @@
         "firefox_esr": { "version_added": "60" },
         "firefox_enterprise": { "version_added": "149" }
       },
+      "x-restart-required": true,
       "description": "Disable the built in PDF viewer.",
       "examples": [true]
     },
@@ -914,8 +1303,10 @@
       "x-compatibility": {
         "firefox": { "version_added": "76" },
         "firefox_esr": { "version_added": "68.8.0" },
-        "firefox_enterprise": { "version_added": "149" }
+        "firefox_enterprise": { "version_added": "149" },
+        "notes": "Before Firefox 78 / Firefox ESR 68.11, setting a cipher to `false` also disabled it."
       },
+      "x-restart-required": true,
       "description": "Disable specific cryptographic ciphers, listed below.",
       "examples": [
         {
@@ -933,28 +1324,58 @@
           "type": "boolean"
         },
         "TLS_ECDHE_ECDSA_WITH_CHACHA20_POLY1305_SHA256": {
-          "type": "boolean"
+          "type": "boolean",
+          "x-compatibility": {
+            "firefox": { "version_added": "97" },
+            "firefox_esr": { "version_added": "91.6.0" },
+            "firefox_enterprise": { "version_added": "149" }
+          }
         },
         "TLS_ECDHE_RSA_WITH_CHACHA20_POLY1305_SHA256": {
-          "type": "boolean"
+          "type": "boolean",
+          "x-compatibility": {
+            "firefox": { "version_added": "97" },
+            "firefox_esr": { "version_added": "91.6.0" },
+            "firefox_enterprise": { "version_added": "149" }
+          }
         },
         "TLS_ECDHE_ECDSA_WITH_AES_256_GCM_SHA384": {
-          "type": "boolean"
+          "type": "boolean",
+          "x-compatibility": {
+            "firefox": { "version_added": "97" },
+            "firefox_esr": { "version_added": "91.6.0" },
+            "firefox_enterprise": { "version_added": "149" }
+          }
         },
         "TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384": {
-          "type": "boolean"
+          "type": "boolean",
+          "x-compatibility": {
+            "firefox": { "version_added": "97" },
+            "firefox_esr": { "version_added": "91.6.0" },
+            "firefox_enterprise": { "version_added": "149" }
+          }
         },
         "TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA": {
           "type": "boolean"
         },
         "TLS_ECDHE_ECDSA_WITH_AES_128_CBC_SHA": {
-          "type": "boolean"
+          "type": "boolean",
+          "x-compatibility": {
+            "firefox": { "version_added": "97" },
+            "firefox_esr": { "version_added": "91.6.0" },
+            "firefox_enterprise": { "version_added": "149" }
+          }
         },
         "TLS_ECDHE_RSA_WITH_AES_256_CBC_SHA": {
           "type": "boolean"
         },
         "TLS_ECDHE_ECDSA_WITH_AES_256_CBC_SHA": {
-          "type": "boolean"
+          "type": "boolean",
+          "x-compatibility": {
+            "firefox": { "version_added": "97" },
+            "firefox_esr": { "version_added": "91.6.0" },
+            "firefox_enterprise": { "version_added": "149" }
+          }
         },
         "TLS_DHE_RSA_WITH_AES_128_CBC_SHA": {
           "type": "boolean"
@@ -963,10 +1384,20 @@
           "type": "boolean"
         },
         "TLS_RSA_WITH_AES_128_GCM_SHA256": {
-          "type": "boolean"
+          "type": "boolean",
+          "x-compatibility": {
+            "firefox": { "version_added": "78" },
+            "firefox_esr": { "version_added": "78" },
+            "firefox_enterprise": { "version_added": "149" }
+          }
         },
         "TLS_RSA_WITH_AES_256_GCM_SHA384": {
-          "type": "boolean"
+          "type": "boolean",
+          "x-compatibility": {
+            "firefox": { "version_added": "78" },
+            "firefox_esr": { "version_added": "78" },
+            "firefox_enterprise": { "version_added": "149" }
+          }
         },
         "TLS_RSA_WITH_AES_128_CBC_SHA": {
           "type": "boolean"
@@ -978,13 +1409,28 @@
           "type": "boolean"
         },
         "TLS_CHACHA20_POLY1305_SHA256": {
-          "type": "boolean"
+          "type": "boolean",
+          "x-compatibility": {
+            "firefox": { "version_added": "138" },
+            "firefox_esr": { "version_added": "128.10.0" },
+            "firefox_enterprise": { "version_added": "149" }
+          }
         },
         "TLS_AES_128_GCM_SHA256": {
-          "type": "boolean"
+          "type": "boolean",
+          "x-compatibility": {
+            "firefox": { "version_added": "138" },
+            "firefox_esr": { "version_added": "128.10.0" },
+            "firefox_enterprise": { "version_added": "149" }
+          }
         },
         "TLS_AES_256_GCM_SHA384": {
-          "type": "boolean"
+          "type": "boolean",
+          "x-compatibility": {
+            "firefox": { "version_added": "138" },
+            "firefox_esr": { "version_added": "128.10.0" },
+            "firefox_enterprise": { "version_added": "149" }
+          }
         }
       }
     },
@@ -995,8 +1441,10 @@
       "x-compatibility": {
         "firefox": { "version_added": "75" },
         "firefox_esr": { "version_added": "68.7.0" },
-        "firefox_enterprise": { "version_added": "149" }
+        "firefox_enterprise": { "version_added": "149" },
+        "notes": "Only applicable to Windows."
       },
+      "x-restart-required": true,
       "description": "Prevent the default browser agent from taking any actions.",
       "examples": [true]
     },
@@ -1009,6 +1457,7 @@
         "firefox_esr": { "version_added": "60" },
         "firefox_enterprise": { "version_added": "149" }
       },
+      "x-restart-required": false,
       "description": "Remove access to all developer tools.",
       "examples": [true]
     },
@@ -1021,6 +1470,7 @@
         "firefox_esr": { "version_added": "128" },
         "firefox_enterprise": { "version_added": "149" }
       },
+      "x-restart-required": true,
       "description": "Disable the TLS Feature for Encrypted Client Hello.",
       "examples": [true]
     },
@@ -1033,6 +1483,7 @@
         "firefox_esr": { "version_added": "60" },
         "firefox_enterprise": { "version_added": "149" }
       },
+      "x-restart-required": true,
       "description": "Disable the menus for reporting sites (Submit Feedback, Report Deceptive Site).",
       "examples": [true]
     },
@@ -1045,6 +1496,7 @@
         "firefox_esr": { "version_added": "60" },
         "firefox_enterprise": { "version_added": false }
       },
+      "x-restart-required": true,
       "description": "Disable Firefox Accounts integration (Sync).",
       "examples": [true]
     },
@@ -1057,6 +1509,7 @@
         "firefox_esr": { "version_added": "60" },
         "firefox_enterprise": { "version_added": "149" }
       },
+      "x-restart-required": true,
       "description": "Remove access to Firefox Screenshots.",
       "examples": [true]
     },
@@ -1069,6 +1522,7 @@
         "firefox_esr": { "version_added": "60" },
         "firefox_enterprise": { "version_added": false }
       },
+      "x-restart-required": true,
       "description": "Disable Firefox studies (Shield).",
       "examples": [true]
     },
@@ -1081,6 +1535,7 @@
         "firefox_esr": { "version_added": "60" },
         "firefox_enterprise": { "version_added": "149" }
       },
+      "x-restart-required": true,
       "description": "Disable the \"Forget\" button.",
       "examples": [true]
     },
@@ -1093,6 +1548,7 @@
         "firefox_esr": { "version_added": "60" },
         "firefox_enterprise": { "version_added": "149" }
       },
+      "x-restart-required": true,
       "description": "Turn off saving information on web forms and the search bar.",
       "examples": [true]
     },
@@ -1103,9 +1559,29 @@
       "x-compatibility": {
         "firefox": { "version_added": "155" },
         "firefox_esr": { "version_added": false },
-        "firefox_enterprise": { "version_added": "155" }
+        "firefox_enterprise": { "version_added": "155" },
+        "notes": [
+          "Windows support added in 155, macOS support added in 156. Has no effect on Linux."
+        ]
       },
-      "description": "Prevent Firefox from launching automatically when the user logs in, and prevent the user from enabling this setting. This policy currently only has an effect on Windows.",
+      "x-restart-required": true,
+      "description": "Prevent Firefox from launching automatically when the user logs in, and prevent the user from enabling this setting.",
+      "examples": [true]
+    },
+
+    "DisableMacOSUserPolicies": {
+      "type": "boolean",
+      "x-category": "Miscellaneous",
+      "x-compatibility": {
+        "firefox": { "version_added": "160" },
+        "firefox_esr": { "version_added": "153.9.0" },
+        "firefox_enterprise": { "version_added": "160" },
+        "notes": [
+          "Only affects macOS. Ignored when set in the user's preferences or in a user-scope configuration profile."
+        ]
+      },
+      "x-restart-required": true,
+      "description": "Ignore policies from the user's preferences and from user-scope configuration profiles on macOS.",
       "examples": [true]
     },
 
@@ -1117,6 +1593,7 @@
         "firefox_esr": { "version_added": "60" },
         "firefox_enterprise": { "version_added": false }
       },
+      "x-restart-required": true,
       "description": "Remove the master password functionality.",
       "examples": [true]
     },
@@ -1129,6 +1606,7 @@
         "firefox_esr": { "version_added": "68.3.0" },
         "firefox_enterprise": { "version_added": "149" }
       },
+      "x-restart-required": true,
       "description": "Do not allow passwords to be shown in saved logins.",
       "examples": [true]
     },
@@ -1141,6 +1619,7 @@
         "firefox_esr": { "version_added": "60" },
         "firefox_enterprise": { "version_added": false }
       },
+      "x-restart-required": true,
       "description": "Remove Pocket in the Firefox UI.",
       "examples": [true]
     },
@@ -1151,8 +1630,9 @@
       "x-compatibility": {
         "firefox": { "version_added": "60" },
         "firefox_esr": { "version_added": "60" },
-        "firefox_enterprise": { "version_added": "149" }
+        "firefox_enterprise": { "version_added": false }
       },
+      "x-restart-required": true,
       "description": "Remove access to private browsing.",
       "examples": [true]
     },
@@ -1165,6 +1645,7 @@
         "firefox_esr": { "version_added": "60" },
         "firefox_enterprise": { "version_added": "149" }
       },
+      "x-restart-required": true,
       "description": "Remove the ability to import data from other browsers.",
       "examples": [true]
     },
@@ -1177,7 +1658,8 @@
         "firefox_esr": { "version_added": "60" },
         "firefox_enterprise": { "version_added": "149" }
       },
-      "description": "Disable the Refresh Firefox button on 'about:support' and 'support.mozilla.org', as well as the prompt that displays offering to refresh Firefox when you haven't used it in a while.",
+      "x-restart-required": true,
+      "description": "Disable the Refresh Firefox button in Troubleshooting Information (about:support) and on support.mozilla.org, as well as the prompt offering to refresh Firefox when it hasn't been used for a while.",
       "examples": [true]
     },
 
@@ -1189,6 +1671,7 @@
         "firefox_esr": { "version_added": "153" },
         "firefox_enterprise": { "version_added": "149" }
       },
+      "x-restart-required": true,
       "description": "Prevent Firefox from applying performance, stability, and feature changes between updates.",
       "examples": [true]
     },
@@ -1201,6 +1684,7 @@
         "firefox_esr": { "version_added": "153" },
         "firefox_enterprise": { "version_added": "153" }
       },
+      "x-restart-required": true,
       "description": "Disable Remote Settings updates, stopping Firefox from receiving updated data such as blocklists, and accept the resulting security consequences.",
       "examples": [true]
     },
@@ -1211,9 +1695,11 @@
       "x-compatibility": {
         "firefox": { "version_added": "60" },
         "firefox_esr": { "version_added": "60" },
-        "firefox_enterprise": { "version_added": "149" }
+        "firefox_enterprise": { "version_added": "149" },
+        "notes": "On Windows, the Shift key shortcut to enter Troubleshoot Mode at startup can only be disabled using Group Policy."
       },
-      "description": "Disable safe mode (Troubleshoot Mode) within the browser.",
+      "x-restart-required": true,
+      "description": "Disable restarting in Troubleshoot Mode (Safe Mode).",
       "examples": [true]
     },
 
@@ -1225,6 +1711,7 @@
         "firefox_esr": { "version_added": "60" },
         "firefox_enterprise": { "version_added": "149" }
       },
+      "x-restart-required": true,
       "description": "Prevent the user from bypassing security in certain cases.",
       "examples": [
         {
@@ -1251,6 +1738,7 @@
         "firefox_esr": { "version_added": "60" },
         "firefox_enterprise": { "version_added": "149" }
       },
+      "x-restart-required": true,
       "description": "Remove the \"Set As Desktop Background...\" menuitem when right clicking on an image.",
       "examples": [true]
     },
@@ -1263,6 +1751,7 @@
         "firefox_esr": { "version_added": "60" },
         "firefox_enterprise": { "version_added": "149" }
       },
+      "x-restart-required": true,
       "description": "Prevent system add-ons from being installed or updated.",
       "examples": [true]
     },
@@ -1273,8 +1762,10 @@
       "x-compatibility": {
         "firefox": { "version_added": "60" },
         "firefox_esr": { "version_added": "60" },
-        "firefox_enterprise": { "version_added": false }
+        "firefox_enterprise": { "version_added": false },
+        "notes": "From Firefox 83 / Firefox ESR 78.5, local storage of telemetry data is also turned off."
       },
+      "x-restart-required": true,
       "description": "Prevent the upload of telemetry data.",
       "examples": [true]
     },
@@ -1285,9 +1776,14 @@
       "x-compatibility": {
         "firefox": { "version_added": "110" },
         "firefox_esr": { "version_added": "115" },
-        "firefox_enterprise": { "version_added": "149" }
+        "firefox_enterprise": { "version_added": "149" },
+        "notes": [
+          "Only applicable to Windows.",
+          "Set through Group Policy, Firefox does not load the dynamic blocklist. Set in `policies.json`, it only removes the option to block modules in `about:third-party`, and modules blocked earlier stay blocked."
+        ]
       },
-      "description": "Do not allow blocking third-party modules from the 'about:third-party' page.",
+      "x-restart-required": true,
+      "description": "Prevent the user from using Third-party Module Information (about:third-party) to block third-party modules injected into the Firefox process.",
       "examples": [true]
     },
 
@@ -1298,11 +1794,37 @@
         "firefox_esr": { "version_added": "60" },
         "firefox_enterprise": { "version_added": "149" }
       },
+      "x-restart-required": true,
       "description": "Set the initial state of the bookmarks toolbar.",
       "examples": ["always"],
       "anyOf": [
         { "type": "boolean" },
-        { "type": "string", "enum": ["always", "never", "newtab"] }
+        {
+          "type": "string",
+          "x-compatibility": {
+            "firefox": { "version_added": "108" },
+            "firefox_esr": { "version_added": "102.7.0" },
+            "firefox_enterprise": { "version_added": "149" },
+            "notes": "Earlier versions accept only `true` / `false`."
+          },
+          "oneOf": [
+            {
+              "const": "always",
+              "title": "Always",
+              "description": "Show the bookmarks toolbar on every page."
+            },
+            {
+              "const": "never",
+              "title": "Never",
+              "description": "Hide the bookmarks toolbar."
+            },
+            {
+              "const": "newtab",
+              "title": "New tab only",
+              "description": "Show the bookmarks toolbar only on the New Tab page."
+            }
+          ]
+        }
       ]
     },
 
@@ -1311,15 +1833,44 @@
       "x-compatibility": {
         "firefox": { "version_added": "60" },
         "firefox_esr": { "version_added": "60" },
-        "firefox_enterprise": { "version_added": "149" }
+        "firefox_enterprise": { "version_added": "149" },
+        "notes": "Only applicable to Windows and some Linux desktops."
       },
+      "x-restart-required": true,
       "description": "Set the state of the menubar.",
       "examples": ["always"],
       "anyOf": [
         { "type": "boolean" },
         {
           "type": "string",
-          "enum": ["always", "never", "default-on", "default-off"]
+          "x-compatibility": {
+            "firefox": { "version_added": "72" },
+            "firefox_esr": { "version_added": "68.5.0" },
+            "firefox_enterprise": { "version_added": "149" },
+            "notes": "Earlier versions accept only `true` / `false`."
+          },
+          "oneOf": [
+            {
+              "const": "always",
+              "title": "Always shown",
+              "description": "The menu bar is shown and the user cannot hide it."
+            },
+            {
+              "const": "never",
+              "title": "Always hidden",
+              "description": "The menu bar is hidden and the user cannot show it, including by pressing Alt."
+            },
+            {
+              "const": "default-on",
+              "title": "Shown by default",
+              "description": "The menu bar starts visible and the user can hide it."
+            },
+            {
+              "const": "default-off",
+              "title": "Hidden by default",
+              "description": "The menu bar starts hidden and the user can show it."
+            }
+          ]
         }
       ]
     },
@@ -1332,6 +1883,7 @@
         "firefox_esr": { "version_added": "68" },
         "firefox_enterprise": { "version_added": "149" }
       },
+      "x-restart-required": true,
       "description": "Configure DNS over HTTPS (DoH).",
       "examples": [
         {
@@ -1349,12 +1901,22 @@
         "ProviderURL": { "$ref": "#/definitions/urlOrEmpty" },
         "ExcludedDomains": {
           "type": "array",
+          "x-compatibility": {
+            "firefox": { "version_added": "75" },
+            "firefox_esr": { "version_added": "68.7.0" },
+            "firefox_enterprise": { "version_added": "149" }
+          },
           "items": {
             "type": "string"
           }
         },
         "Fallback": {
-          "type": "boolean"
+          "type": "boolean",
+          "x-compatibility": {
+            "firefox": { "version_added": "124" },
+            "firefox_esr": { "version_added": "128" },
+            "firefox_enterprise": { "version_added": "149" }
+          }
         },
         "Locked": {
           "type": "boolean"
@@ -1370,6 +1932,7 @@
         "firefox_esr": { "version_added": "60" },
         "firefox_enterprise": { "version_added": "149" }
       },
+      "x-restart-required": true,
       "description": "Don't check if Firefox is the default browser at startup.",
       "examples": [true]
     },
@@ -1382,6 +1945,7 @@
         "firefox_esr": { "version_added": "68" },
         "firefox_enterprise": { "version_added": "149" }
       },
+      "x-restart-required": true,
       "description": "Set and lock the download directory.",
       "examples": ["${home}/Downloads"]
     },
@@ -1394,6 +1958,7 @@
         "firefox_esr": { "version_added": "60" },
         "firefox_enterprise": { "version_added": "149" }
       },
+      "x-restart-required": true,
       "description": "Configure tracking protection.",
       "examples": [
         {
@@ -1417,30 +1982,81 @@
           "type": "boolean"
         },
         "Cryptomining": {
-          "type": "boolean"
+          "type": "boolean",
+          "x-compatibility": {
+            "firefox": { "version_added": "70" },
+            "firefox_esr": { "version_added": "68.2.0" },
+            "firefox_enterprise": { "version_added": "149" }
+          }
         },
         "Fingerprinting": {
-          "type": "boolean"
+          "type": "boolean",
+          "x-compatibility": {
+            "firefox": { "version_added": "70" },
+            "firefox_esr": { "version_added": "68.2.0" },
+            "firefox_enterprise": { "version_added": "149" }
+          }
         },
         "EmailTracking": {
-          "type": "boolean"
+          "type": "boolean",
+          "x-compatibility": {
+            "firefox": { "version_added": "112" },
+            "firefox_esr": { "version_added": "115" },
+            "firefox_enterprise": { "version_added": "149" }
+          }
         },
         "SuspectedFingerprinting": {
-          "type": "boolean"
+          "type": "boolean",
+          "x-compatibility": {
+            "firefox": { "version_added": "142" },
+            "firefox_esr": { "version_added": "140.1.0" },
+            "firefox_enterprise": { "version_added": "149" }
+          }
         },
         "Exceptions": {
           "type": "array",
+          "x-compatibility": {
+            "firefox": { "version_added": "73" },
+            "firefox_esr": { "version_added": "68.5.0" },
+            "firefox_enterprise": { "version_added": "149" }
+          },
           "items": { "$ref": "#/definitions/origin" }
         },
         "Category": {
           "type": "string",
-          "enum": ["standard", "strict"]
+          "x-compatibility": {
+            "firefox": { "version_added": "141" },
+            "firefox_esr": { "version_added": "140.1.0" },
+            "firefox_enterprise": { "version_added": "149" }
+          },
+          "oneOf": [
+            {
+              "const": "standard",
+              "title": "Standard",
+              "description": "Apply the standard Enhanced Tracking Protection level, which balances protection against site breakage."
+            },
+            {
+              "const": "strict",
+              "title": "Strict",
+              "description": "Apply the strict Enhanced Tracking Protection level, which blocks more trackers and may break some sites."
+            }
+          ]
         },
         "BaselineExceptions": {
-          "type": "boolean"
+          "type": "boolean",
+          "x-compatibility": {
+            "firefox": { "version_added": "143" },
+            "firefox_esr": { "version_added": "153" },
+            "firefox_enterprise": { "version_added": "149" }
+          }
         },
         "ConvenienceExceptions": {
-          "type": "boolean"
+          "type": "boolean",
+          "x-compatibility": {
+            "firefox": { "version_added": "143" },
+            "firefox_esr": { "version_added": "153" },
+            "firefox_enterprise": { "version_added": "149" }
+          }
         }
       }
     },
@@ -1453,6 +2069,7 @@
         "firefox_esr": { "version_added": "68.9.0" },
         "firefox_enterprise": { "version_added": "149" }
       },
+      "x-restart-required": true,
       "description": "Enable or disable Encrypted Media Extensions and optionally lock it.",
       "examples": [
         {
@@ -1478,6 +2095,7 @@
         "firefox_esr": { "version_added": "102" },
         "firefox_enterprise": { "version_added": "149" }
       },
+      "x-restart-required": true,
       "description": "Disable warnings based on file extension for specific file types on domains.",
       "examples": [
         [
@@ -1503,6 +2121,62 @@
       }
     },
 
+    "ExtensionInstallAllowlist": {
+      "type": "array",
+      "x-category": "Extensions",
+      "x-compatibility": {
+        "firefox": { "version_added": "164" },
+        "firefox_esr": { "version_added": false },
+        "firefox_enterprise": { "version_added": false }
+      },
+      "x-restart-required": false,
+      "description": "Extension IDs that are exempt from a `*` entry in `ExtensionInstallBlocklist`. Listing the same extension in both means it is blocked, matching Chrome, which reads the allowlist before the blocklist. This is folded into `ExtensionSettings` as `installation_mode: allowed`, and any `ExtensionSettings` entry for the same extension takes precedence.",
+      "examples": [
+        ["uBlock0@raymondhill.net", "{446900e4-71c2-419f-a6a7-df9c091e268b}"]
+      ],
+      "items": {
+        "type": "string"
+      }
+    },
+
+    "ExtensionInstallBlocklist": {
+      "type": "array",
+      "x-category": "Extensions",
+      "x-compatibility": {
+        "firefox": { "version_added": "164" },
+        "firefox_esr": { "version_added": false },
+        "firefox_enterprise": { "version_added": false }
+      },
+      "x-restart-required": false,
+      "description": "Extension IDs that cannot be installed, and are uninstalled if already present. Use `*` to block every extension, then use `ExtensionInstallAllowlist` or `ExtensionInstallForcelist` to allow specific extensions. This is folded into `ExtensionSettings` as `installation_mode: blocked`, and any `ExtensionSettings` entry for the same extension takes precedence.",
+      "examples": [["*"], ["bad-addon@example.com"]],
+      "items": {
+        "type": "string"
+      }
+    },
+
+    "ExtensionInstallForcelist": {
+      "type": "array",
+      "x-category": "Extensions",
+      "x-compatibility": {
+        "firefox": { "version_added": "164" },
+        "firefox_esr": { "version_added": false },
+        "firefox_enterprise": { "version_added": false }
+      },
+      "x-restart-required": false,
+      "description": "Extension IDs that are silently installed and cannot be disabled or uninstalled. A forcelisted extension is installed even if `ExtensionInstallBlocklist` also lists it or blocks everything with `*`. Extensions are downloaded from addons.mozilla.org unless the ID is followed by `;` and a URL. A URL ending in `.xpi` is used as `install_url`, anything else is treated as an update manifest and used as `update_url`. This is folded into `ExtensionSettings` as `installation_mode: force_installed`, and any `ExtensionSettings` entry for the same extension takes precedence.",
+      "examples": [
+        [
+          "uBlock0@raymondhill.net",
+          "self-hosted@example.com;https://example.com/addon.xpi",
+          "self-hosted2@example.com;https://example.com/updates.json"
+        ]
+      ],
+      "items": {
+        "type": "string"
+      }
+    },
+
     "Extensions": {
       "type": "object",
       "x-category": "Extensions",
@@ -1511,6 +2185,7 @@
         "firefox_esr": { "version_added": "60" },
         "firefox_enterprise": { "version_added": false }
       },
+      "x-restart-required": true,
       "description": "Control the installation, uninstallation and locking of extensions.",
       "examples": [
         {
@@ -1550,8 +2225,10 @@
       "x-compatibility": {
         "firefox": { "version_added": "69" },
         "firefox_esr": { "version_added": "68.1.0" },
-        "firefox_enterprise": { "version_added": "149" }
+        "firefox_enterprise": { "version_added": "149" },
+        "notes": "From Firefox 85 / Firefox ESR 78.7, a theme installed by this policy becomes the active theme."
       },
+      "x-restart-required": false,
       "description": "Manage all aspects of extensions.",
       "examples": [
         {
@@ -1581,18 +2258,49 @@
           "properties": {
             "installation_mode": {
               "type": "string",
-              "enum": ["allowed", "blocked"]
+              "oneOf": [
+                {
+                  "const": "allowed",
+                  "title": "Allowed",
+                  "description": "Users can install extensions."
+                },
+                {
+                  "const": "blocked",
+                  "title": "Blocked",
+                  "description": "No extension can be installed. An extension with its own entry in this policy is exempt, whatever that entry says."
+                }
+              ]
             },
             "allowed_types": {
               "type": "array",
               "items": {
                 "type": "string",
-                "enum": [
-                  "extension",
-                  "dictionary",
-                  "locale",
-                  "theme",
-                  "sitepermission"
+                "oneOf": [
+                  {
+                    "const": "extension",
+                    "title": "Extension",
+                    "description": "Ordinary browser extensions."
+                  },
+                  {
+                    "const": "dictionary",
+                    "title": "Spelling dictionary",
+                    "description": "Spell-checking dictionaries."
+                  },
+                  {
+                    "const": "locale",
+                    "title": "Language pack",
+                    "description": "Language packs that translate the Firefox interface."
+                  },
+                  {
+                    "const": "theme",
+                    "title": "Theme",
+                    "description": "Themes that change the appearance of Firefox."
+                  },
+                  {
+                    "const": "sitepermission",
+                    "title": "Site permission add-on",
+                    "description": "Add-ons that grant one site access to a restricted capability."
+                  }
                 ]
               }
             },
@@ -1647,11 +2355,27 @@
           "properties": {
             "installation_mode": {
               "type": "string",
-              "enum": [
-                "allowed",
-                "blocked",
-                "force_installed",
-                "normal_installed"
+              "oneOf": [
+                {
+                  "const": "allowed",
+                  "title": "Allowed",
+                  "description": "The extension may be installed, even when extensions are blocked by default."
+                },
+                {
+                  "const": "blocked",
+                  "title": "Blocked",
+                  "description": "The extension cannot be installed, and is uninstalled if already present."
+                },
+                {
+                  "const": "force_installed",
+                  "title": "Force installed",
+                  "description": "The extension is installed automatically and the user can neither disable nor remove it."
+                },
+                {
+                  "const": "normal_installed",
+                  "title": "Normal installed",
+                  "description": "The extension is installed automatically. The user can disable it but cannot remove it."
+                }
               ]
             },
             "install_url": {
@@ -1663,10 +2387,25 @@
             "updates_disabled": {
               "type": "boolean"
             },
-            "update_url": { "$ref": "#/definitions/url" },
+            "update_url": {
+              "type": "string",
+              "format": "moz-url",
+              "pattern": "^[^%]*(?:%[0-9A-Fa-f]{2}[^%]*)*$"
+            },
             "default_area": {
               "type": "string",
-              "enum": ["navbar", "menupanel"]
+              "oneOf": [
+                {
+                  "const": "navbar",
+                  "title": "Toolbar",
+                  "description": "Place the extension's button on the toolbar."
+                },
+                {
+                  "const": "menupanel",
+                  "title": "Extensions panel",
+                  "description": "Place the extension's button in the extensions panel instead of the toolbar."
+                }
+              ]
             },
             "runtime_allowed_hosts": {
               "type": "array",
@@ -1711,6 +2450,7 @@
         "firefox_esr": { "version_added": "60.7.0" },
         "firefox_enterprise": { "version_added": "149" }
       },
+      "x-restart-required": true,
       "description": "Control extension updates.",
       "examples": [false]
     },
@@ -1723,6 +2463,7 @@
         "firefox_esr": { "version_added": "68" },
         "firefox_enterprise": { "version_added": "149" }
       },
+      "x-restart-required": true,
       "description": "Customize the Firefox Home page.",
       "examples": [
         {
@@ -1735,6 +2476,10 @@
           "SponsoredPocket": true,
           "SponsoredStories": true,
           "Snippets": true,
+          "Widgets": {
+            "Enabled": true,
+            "Blocked": ["crossword", "clocks"]
+          },
           "Locked": true
         }
       ],
@@ -1743,13 +2488,23 @@
           "type": "boolean"
         },
         "Weather": {
-          "type": "boolean"
+          "type": "boolean",
+          "x-compatibility": {
+            "firefox": { "version_added": "152" },
+            "firefox_esr": { "version_added": "140.12.0" },
+            "firefox_enterprise": { "version_added": "152" }
+          }
         },
         "TopSites": {
           "type": "boolean"
         },
         "SponsoredTopSites": {
-          "type": "boolean"
+          "type": "boolean",
+          "x-compatibility": {
+            "firefox": { "version_added": "95" },
+            "firefox_esr": { "version_added": "91.4.0" },
+            "firefox_enterprise": { "version_added": "149" }
+          }
         },
         "Highlights": {
           "type": "boolean"
@@ -1758,16 +2513,59 @@
           "type": "boolean"
         },
         "Stories": {
-          "type": "boolean"
+          "type": "boolean",
+          "x-compatibility": {
+            "firefox": { "version_added": "141" },
+            "firefox_esr": { "version_added": "140.1.0" },
+            "firefox_enterprise": { "version_added": "149" },
+            "notes": "Replaces the `Pocket` property."
+          }
         },
         "SponsoredPocket": {
-          "type": "boolean"
+          "type": "boolean",
+          "x-compatibility": {
+            "firefox": { "version_added": "95" },
+            "firefox_esr": { "version_added": "91.4.0" },
+            "firefox_enterprise": { "version_added": "149" },
+            "notes": "Replaced by the `SponsoredStories` property in Firefox 141."
+          }
         },
         "SponsoredStories": {
-          "type": "boolean"
+          "type": "boolean",
+          "x-compatibility": {
+            "firefox": { "version_added": "141" },
+            "firefox_esr": { "version_added": "140.1.0" },
+            "firefox_enterprise": { "version_added": "149" },
+            "notes": "Replaces the `SponsoredPocket` property in Firefox 141."
+          }
         },
         "Snippets": {
-          "type": "boolean"
+          "type": "boolean",
+          "x-compatibility": {
+            "firefox": { "version_added": "68", "version_removed": "122" },
+            "firefox_esr": { "version_added": "68", "version_removed": "128" },
+            "firefox_enterprise": { "version_added": false },
+            "notes": "Deprecated in Firefox 122."
+          }
+        },
+        "Widgets": {
+          "type": "object",
+          "x-compatibility": {
+            "firefox": { "version_added": "156" },
+            "firefox_esr": { "version_added": false },
+            "firefox_enterprise": { "version_added": "156" }
+          },
+          "properties": {
+            "Enabled": {
+              "type": "boolean"
+            },
+            "Blocked": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          }
         },
         "Locked": {
           "type": "boolean"
@@ -1781,9 +2579,11 @@
       "x-compatibility": {
         "firefox": { "version_added": "118" },
         "firefox_esr": { "version_added": "115.3.0" },
-        "firefox_enterprise": { "version_added": "149" }
+        "firefox_enterprise": { "version_added": "149" },
+        "notes": "Only available in some regions and locales."
       },
-      "description": "Customize Firefox Suggest (US only).",
+      "x-restart-required": true,
+      "description": "Configure Firefox Suggest.",
       "examples": [
         {
           "WebSuggestions": true,
@@ -1794,16 +2594,27 @@
       ],
       "properties": {
         "WebSuggestions": {
-          "type": "boolean"
+          "type": "boolean",
+          "x-compatibility": {
+            "notes": "From Firefox 146 / Firefox ESR 153, `false` turns off Firefox Suggest completely. Earlier versions turn off only non-sponsored suggestions."
+          }
         },
         "SponsoredSuggestions": {
           "type": "boolean"
         },
         "ImproveSuggest": {
-          "type": "boolean"
+          "type": "boolean",
+          "x-compatibility": {
+            "notes": "Deprecated in Firefox 146. Use `OnlineEnabled` instead."
+          }
         },
         "OnlineEnabled": {
-          "type": "boolean"
+          "type": "boolean",
+          "x-compatibility": {
+            "firefox": { "version_added": "146" },
+            "firefox_esr": { "version_added": "153" },
+            "firefox_enterprise": { "version_added": "149" }
+          }
         },
         "Locked": {
           "type": "boolean"
@@ -1819,6 +2630,7 @@
         "firefox_esr": { "version_added": "140.4.0" },
         "firefox_enterprise": { "version_added": "149" }
       },
+      "x-restart-required": true,
       "description": "Configure generative AI features.",
       "examples": [
         {
@@ -1834,7 +2646,12 @@
           "type": "boolean"
         },
         "SmartWindow": {
-          "type": "boolean"
+          "type": "boolean",
+          "x-compatibility": {
+            "firefox": { "version_added": "150" },
+            "firefox_esr": { "version_added": "153" },
+            "firefox_enterprise": { "version_added": "150" }
+          }
         },
         "LinkPreviews": {
           "type": "boolean"
@@ -1859,6 +2676,7 @@
         "firefox_esr": { "version_added": "102.2.0" },
         "firefox_enterprise": { "version_added": "149" }
       },
+      "x-restart-required": true,
       "description": "Whether to always go through the DNS server before sending a single word search string to a search engine.",
       "examples": [true]
     },
@@ -1871,6 +2689,7 @@
         "firefox_esr": { "version_added": "78" },
         "firefox_enterprise": { "version_added": "149" }
       },
+      "x-restart-required": true,
       "description": "Configure default application handlers.",
       "examples": [
         {
@@ -1916,7 +2735,23 @@
               "properties": {
                 "action": {
                   "type": "string",
-                  "enum": ["saveToDisk", "useHelperApp", "useSystemDefault"]
+                  "oneOf": [
+                    {
+                      "const": "saveToDisk",
+                      "title": "Save to disk",
+                      "description": "Download the file instead of opening it."
+                    },
+                    {
+                      "const": "useHelperApp",
+                      "title": "Open with a helper application",
+                      "description": "Open the content with an application listed in `handlers`."
+                    },
+                    {
+                      "const": "useSystemDefault",
+                      "title": "Open with the system default application",
+                      "description": "Open the content with the application the operating system associates with that type."
+                    }
+                  ]
                 },
                 "ask": {
                   "type": "boolean"
@@ -1953,6 +2788,7 @@
         "firefox_esr": { "version_added": "60" },
         "firefox_enterprise": { "version_added": "149" }
       },
+      "x-restart-required": true,
       "description": "Control hardware acceleration.",
       "examples": [false]
     },
@@ -1965,6 +2801,7 @@
         "firefox_esr": { "version_added": "60" },
         "firefox_enterprise": { "version_added": "149" }
       },
+      "x-restart-required": true,
       "description": "Configure the default homepage and how Firefox starts.",
       "examples": [
         {
@@ -1985,10 +2822,42 @@
         },
         "StartPage": {
           "type": "string",
-          "enum": ["none", "homepage", "previous-session", "homepage-locked"]
+          "x-compatibility": {
+            "firefox": { "version_added": "64" },
+            "firefox_esr": { "version_added": "60.4.0" },
+            "firefox_enterprise": { "version_added": "149" },
+            "notes": "The `homepage-locked` value was added in Firefox 78."
+          },
+          "oneOf": [
+            {
+              "const": "none",
+              "title": "Blank page",
+              "description": "Start on a blank page."
+            },
+            {
+              "const": "homepage",
+              "title": "Homepage",
+              "description": "Start on the homepage."
+            },
+            {
+              "const": "previous-session",
+              "title": "Previous session",
+              "description": "Restore the windows and tabs open at the end of the previous session."
+            },
+            {
+              "const": "homepage-locked",
+              "title": "Homepage, locked",
+              "description": "Start on the homepage and prevent the user from changing the startup page."
+            }
+          ]
         },
         "NewTabOnRestore": {
-          "type": "boolean"
+          "type": "boolean",
+          "x-compatibility": {
+            "firefox": { "version_added": "153" },
+            "firefox_esr": { "version_added": "153" },
+            "firefox_enterprise": { "version_added": "153" }
+          }
         }
       }
     },
@@ -2001,6 +2870,7 @@
         "firefox_esr": { "version_added": "128" },
         "firefox_enterprise": { "version_added": "149" }
       },
+      "x-restart-required": true,
       "description": "Configure sites that will not be upgraded to HTTPS.",
       "examples": [["http://example.org", "http://example.edu"]],
       "items": { "$ref": "#/definitions/origin" }
@@ -2014,9 +2884,31 @@
         "firefox_esr": { "version_added": "128" },
         "firefox_enterprise": { "version_added": "149" }
       },
+      "x-restart-required": false,
       "description": "Configure HTTPS-Only Mode.",
       "examples": ["allowed"],
-      "enum": ["allowed", "disallowed", "enabled", "force_enabled"]
+      "oneOf": [
+        {
+          "const": "allowed",
+          "title": "Available",
+          "description": "HTTPS-Only Mode is off by default and the user can turn it on."
+        },
+        {
+          "const": "disallowed",
+          "title": "Off and locked",
+          "description": "HTTPS-Only Mode is off and the user cannot turn it on."
+        },
+        {
+          "const": "enabled",
+          "title": "On by default",
+          "description": "HTTPS-Only Mode is on by default and the user can turn it off."
+        },
+        {
+          "const": "force_enabled",
+          "title": "On and locked",
+          "description": "HTTPS-Only Mode is on and the user cannot turn it off."
+        }
+      ]
     },
 
     "InstallAddonsPermission": {
@@ -2027,6 +2919,7 @@
         "firefox_esr": { "version_added": "60" },
         "firefox_enterprise": { "version_added": "149" }
       },
+      "x-restart-required": true,
       "description": "Configure the default extension install policy as well as origins for extension installs are allowed.",
       "examples": [
         {
@@ -2053,6 +2946,7 @@
         "firefox_esr": { "version_added": "153" },
         "firefox_enterprise": { "version_added": "149" }
       },
+      "x-restart-required": true,
       "description": "Control whether Firefox's built-in IP Protection (VPN) is available to users. When disabled, the feature is turned off and cannot be used.",
       "examples": [false]
     },
@@ -2063,8 +2957,13 @@
       "x-compatibility": {
         "firefox": { "version_added": "70" },
         "firefox_esr": { "version_added": "68.2.0" },
-        "firefox_enterprise": { "version_added": false }
+        "firefox_enterprise": { "version_added": false },
+        "notes": [
+          "Only applicable to Windows.",
+          "Only takes effect when set through Group Policy. Firefox ignores it in `policies.json`."
+        ]
       },
+      "x-restart-required": true,
       "description": "Disable the feature enforcing a separate profile for each installation.",
       "examples": [true]
     },
@@ -2077,6 +2976,7 @@
         "firefox_esr": { "version_added": "78" },
         "firefox_enterprise": { "version_added": "149" }
       },
+      "x-restart-required": true,
       "description": "Enable default legacy SameSite cookie behavior setting.",
       "examples": [true]
     },
@@ -2089,6 +2989,7 @@
         "firefox_esr": { "version_added": "78" },
         "firefox_enterprise": { "version_added": "149" }
       },
+      "x-restart-required": true,
       "description": "Revert to legacy SameSite behavior for cookies on specified sites.",
       "examples": [["example.org", "example.edu"]],
       "items": {
@@ -2104,6 +3005,7 @@
         "firefox_esr": { "version_added": "68" },
         "firefox_enterprise": { "version_added": "149" }
       },
+      "x-restart-required": true,
       "description": "Enable linking to local files by origin.",
       "examples": [["http://example.org/", "http://example.edu/"]],
       "items": {
@@ -2119,6 +3021,7 @@
         "firefox_esr": { "version_added": "153" },
         "firefox_enterprise": { "version_added": "149" }
       },
+      "x-restart-required": true,
       "description": "Configure local network access security features.",
       "examples": [
         {
@@ -2158,6 +3061,7 @@
         "firefox_esr": { "version_added": "78.5.0" },
         "firefox_enterprise": { "version_added": "149" }
       },
+      "x-restart-required": true,
       "description": "Configures a list of bookmarks managed by an administrator that cannot be changed by the user.",
       "examples": [
         [
@@ -2210,7 +3114,14 @@
             },
             "type": "array"
           },
-          "favicon": { "$ref": "#/definitions/url" },
+          "favicon": {
+            "$ref": "#/definitions/url",
+            "x-compatibility": {
+              "firefox": { "version_added": "152" },
+              "firefox_esr": { "version_added": "153" },
+              "firefox_enterprise": { "version_added": "152" }
+            }
+          },
           "name": {
             "type": "string"
           },
@@ -2218,7 +3129,10 @@
             "type": "string"
           },
           "url": {
-            "type": "string"
+            "type": "string",
+            "x-compatibility": {
+              "notes": "`javascript:` URLs are accepted from Firefox 153."
+            }
           }
         },
         "type": "object"
@@ -2233,8 +3147,9 @@
       "x-compatibility": {
         "firefox": { "version_added": "87" },
         "firefox_esr": { "version_added": "91" },
-        "firefox_enterprise": { "version_added": false }
+        "firefox_enterprise": { "version_added": "149" }
       },
+      "x-restart-required": true,
       "description": "Switch to manual updates only.",
       "examples": [true]
     },
@@ -2245,9 +3160,11 @@
       "x-compatibility": {
         "firefox": { "version_added": "132.0.1" },
         "firefox_esr": { "version_added": "128.5.0" },
-        "firefox_enterprise": { "version_added": "149" }
+        "firefox_enterprise": { "version_added": "149" },
+        "notes": "Only applicable to macOS."
       },
-      "description": "Allow single sign-on for Microsoft Entra accounts on macOS.",
+      "x-restart-required": true,
+      "description": "Allow single sign-on for Microsoft Entra accounts.",
       "examples": [true]
     },
 
@@ -2259,6 +3176,7 @@
         "firefox_esr": { "version_added": "60.7.0" },
         "firefox_enterprise": { "version_added": "149" }
       },
+      "x-restart-required": true,
       "description": "Enable or disable network prediction (DNS prefetching).",
       "examples": [false]
     },
@@ -2271,6 +3189,7 @@
         "firefox_esr": { "version_added": "68" },
         "firefox_enterprise": { "version_added": "149" }
       },
+      "x-restart-required": true,
       "description": "Enable or disable the New Tab page.",
       "examples": [false]
     },
@@ -2283,6 +3202,7 @@
         "firefox_esr": { "version_added": "60" },
         "firefox_enterprise": { "version_added": "149" }
       },
+      "x-restart-required": true,
       "description": "Disable the creation of default bookmarks.",
       "examples": [true]
     },
@@ -2295,6 +3215,7 @@
         "firefox_esr": { "version_added": "60" },
         "firefox_enterprise": { "version_added": "149" }
       },
+      "x-restart-required": true,
       "description": "Control whether or not Firefox offers to save passwords.",
       "examples": [false]
     },
@@ -2307,6 +3228,7 @@
         "firefox_esr": { "version_added": "68.2.0" },
         "firefox_enterprise": { "version_added": "149" }
       },
+      "x-restart-required": true,
       "description": "Sets the default value of 'signon.rememberSignons' without locking it.",
       "examples": [false]
     },
@@ -2317,8 +3239,10 @@
       "x-compatibility": {
         "firefox": { "version_added": "60" },
         "firefox_esr": { "version_added": "60" },
-        "firefox_enterprise": { "version_added": "149" }
+        "firefox_enterprise": { "version_added": "149" },
+        "notes": "Multiple URLs separated by `|` are accepted from Firefox 83 / Firefox ESR 78.5."
       },
+      "x-restart-required": true,
       "description": "Override the first run page.",
       "examples": ["https://example.org"]
     },
@@ -2330,6 +3254,7 @@
         "firefox_esr": { "version_added": "60" },
         "firefox_enterprise": { "version_added": "149" }
       },
+      "x-restart-required": true,
       "description": "Override the upgrade page.",
       "examples": ["http://example.org"],
       "$ref": "#/definitions/urlOrEmpty"
@@ -2341,9 +3266,14 @@
       "x-compatibility": {
         "firefox": { "version_added": "70" },
         "firefox_esr": { "version_added": "68.2.0" },
-        "firefox_enterprise": { "version_added": "149" }
+        "firefox_enterprise": { "version_added": "149" },
+        "notes": [
+          "Blocking `about:logins` was added in Firefox 70 / Firefox ESR 78.",
+          "From Firefox 153 / Firefox ESR 153, `false` also turns off the passwords sidebar."
+        ]
       },
-      "description": "Remove access to the password manager via preferences and blocks about:logins on Firefox 70.",
+      "x-restart-required": true,
+      "description": "Enable or disable saving passwords to the password manager. If disabled, Passwords (about:logins) is also blocked.",
       "examples": [false]
     },
 
@@ -2355,6 +3285,7 @@
         "firefox_esr": { "version_added": "91.10.0" },
         "firefox_enterprise": { "version_added": "149" }
       },
+      "x-restart-required": true,
       "description": "Prevent Firefox from saving passwords for specific sites.",
       "examples": [["https://example.org", "https://example.edu"]],
       "items": { "$ref": "#/definitions/origin" }
@@ -2368,6 +3299,7 @@
         "firefox_esr": { "version_added": "68.9.0" },
         "firefox_enterprise": { "version_added": "149" }
       },
+      "x-restart-required": true,
       "description": "Disable or configure PDF.js, the built-in PDF viewer.",
       "examples": [
         {
@@ -2393,6 +3325,7 @@
         "firefox_esr": { "version_added": "60.2.0" },
         "firefox_enterprise": { "version_added": "149" }
       },
+      "x-restart-required": true,
       "description": "Set permissions associated with camera, microphone, location, notifications, autoplay, and virtual reality.",
       "examples": [
         {
@@ -2433,6 +3366,12 @@
             "Locked": true
           },
           "ScreenShare": {
+            "Allow": ["https://example.org"],
+            "Block": ["https://example.edu"],
+            "BlockNewRequests": true,
+            "Locked": true
+          },
+          "Clipboard": {
             "Allow": ["https://example.org"],
             "Block": ["https://example.edu"],
             "BlockNewRequests": true,
@@ -2489,10 +3428,32 @@
 
         "Autoplay": {
           "type": "object",
+          "x-compatibility": {
+            "firefox": { "version_added": "74" },
+            "firefox_esr": { "version_added": "68.6.0" },
+            "firefox_enterprise": { "version_added": "149" },
+            "notes": "`Default` and `Locked` were added in Firefox 76, Firefox ESR 68.8.0."
+          },
           "properties": {
             "Default": {
               "type": "string",
-              "enum": ["allow-audio-video", "block-audio", "block-audio-video"]
+              "oneOf": [
+                {
+                  "const": "allow-audio-video",
+                  "title": "Allow audio and video",
+                  "description": "Sites may autoplay both audio and video."
+                },
+                {
+                  "const": "block-audio",
+                  "title": "Block audio",
+                  "description": "Sites may autoplay video without sound, but not audio."
+                },
+                {
+                  "const": "block-audio-video",
+                  "title": "Block audio and video",
+                  "description": "Sites may not autoplay anything."
+                }
+              ]
             },
 
             "Allow": {
@@ -2559,6 +3520,11 @@
 
         "VirtualReality": {
           "type": "object",
+          "x-compatibility": {
+            "firefox": { "version_added": "80" },
+            "firefox_esr": { "version_added": "78.2.0" },
+            "firefox_enterprise": { "version_added": "149" }
+          },
           "properties": {
             "Allow": {
               "type": "array",
@@ -2582,6 +3548,39 @@
 
         "ScreenShare": {
           "type": "object",
+          "x-compatibility": {
+            "firefox": { "version_added": "142" },
+            "firefox_esr": { "version_added": "140.2.0" },
+            "firefox_enterprise": { "version_added": "149" }
+          },
+          "properties": {
+            "Allow": {
+              "type": "array",
+              "items": { "$ref": "#/definitions/origin" }
+            },
+
+            "Block": {
+              "type": "array",
+              "items": { "$ref": "#/definitions/origin" }
+            },
+
+            "BlockNewRequests": {
+              "type": "boolean"
+            },
+
+            "Locked": {
+              "type": "boolean"
+            }
+          }
+        },
+
+        "Clipboard": {
+          "type": "object",
+          "x-compatibility": {
+            "firefox": { "version_added": "162" },
+            "firefox_esr": { "version_added": false },
+            "firefox_enterprise": { "version_added": "162" }
+          },
           "properties": {
             "Allow": {
               "type": "array",
@@ -2613,6 +3612,7 @@
         "firefox_esr": { "version_added": "78" },
         "firefox_enterprise": { "version_added": "149" }
       },
+      "x-restart-required": true,
       "description": "Enable or disable Picture-in-Picture as well as prevent the user from enabling or disabling it (Locked).",
       "examples": [
         {
@@ -2638,6 +3638,7 @@
         "firefox_esr": { "version_added": "60" },
         "firefox_enterprise": { "version_added": "149" }
       },
+      "x-restart-required": true,
       "description": "Allow certain websites to display popups and be redirected by third-party frames.",
       "examples": [
         {
@@ -2670,6 +3671,7 @@
         "firefox_esr": { "version_added": "128" },
         "firefox_enterprise": { "version_added": "149" }
       },
+      "x-restart-required": true,
       "description": "Enable post-quantum key agreement for TLS.",
       "examples": [false]
     },
@@ -2682,6 +3684,7 @@
         "firefox_esr": { "version_added": "68" },
         "firefox_enterprise": { "version_added": "149" }
       },
+      "x-restart-required": true,
       "description": "Set and lock preferences.",
       "examples": [
         {
@@ -2710,11 +3713,48 @@
             },
             "Status": {
               "type": "string",
-              "enum": ["default", "locked", "user", "clear"]
+              "oneOf": [
+                {
+                  "const": "default",
+                  "title": "Set the default value",
+                  "description": "Change the preference's default value. A value the user has already set still wins."
+                },
+                {
+                  "const": "locked",
+                  "title": "Set and lock",
+                  "description": "Change the preference's default value and prevent the user from changing it."
+                },
+                {
+                  "const": "user",
+                  "title": "Set as a user value",
+                  "description": "Set the preference as though the user had set it, so the value is written to the profile."
+                },
+                {
+                  "const": "clear",
+                  "title": "Clear the user value",
+                  "description": "Remove any value the user has set, reverting the preference to its default."
+                }
+              ]
             },
             "Type": {
               "type": "string",
-              "enum": ["number", "boolean", "string"]
+              "oneOf": [
+                {
+                  "const": "number",
+                  "title": "Number",
+                  "description": "Store `Value` as an integer. Set this explicitly for 0 and 1, which are otherwise stored as booleans."
+                },
+                {
+                  "const": "boolean",
+                  "title": "Boolean",
+                  "description": "Store `Value` as a boolean."
+                },
+                {
+                  "const": "string",
+                  "title": "String",
+                  "description": "Store `Value` as a string."
+                }
+              ]
             }
           }
         }
@@ -2729,6 +3769,7 @@
         "firefox_esr": { "version_added": "78.1.0" },
         "firefox_enterprise": { "version_added": false }
       },
+      "x-restart-required": true,
       "description": "Require or prevent using a primary (formerly master) password.",
       "examples": [true]
     },
@@ -2741,6 +3782,7 @@
         "firefox_esr": { "version_added": "115.5.0" },
         "firefox_enterprise": { "version_added": "149" }
       },
+      "x-restart-required": true,
       "description": "Enable or disable printing.",
       "examples": [false]
     },
@@ -2753,9 +3795,26 @@
         "firefox_esr": { "version_added": "128.3.0" },
         "firefox_enterprise": { "version_added": "149" }
       },
+      "x-restart-required": true,
       "description": "Set availability of private browsing mode.",
       "examples": [0],
-      "enum": [0, 1, 2]
+      "oneOf": [
+        {
+          "const": 0,
+          "title": "Available",
+          "description": "The user can open private windows."
+        },
+        {
+          "const": 1,
+          "title": "Disabled",
+          "description": "Private windows and the Private Browsing page (about:privatebrowsing) are unavailable."
+        },
+        {
+          "const": 2,
+          "title": "Forced",
+          "description": "Every window is a private window."
+        }
+      ]
     },
 
     "PromptForDownloadLocation": {
@@ -2766,6 +3825,7 @@
         "firefox_esr": { "version_added": "68" },
         "firefox_enterprise": { "version_added": "149" }
       },
+      "x-restart-required": true,
       "description": "Ask where to save each file before downloading.",
       "examples": [true]
     },
@@ -2778,16 +3838,17 @@
         "firefox_esr": { "version_added": "60" },
         "firefox_enterprise": { "version_added": "149" }
       },
+      "x-restart-required": false,
       "description": "Configure proxy settings.",
       "examples": [
         {
           "Mode": "autoConfig",
           "Locked": true,
-          "HTTPProxy": "example.com",
+          "HTTPProxy": "example.com:8080",
           "UseHTTPProxyForAllProtocols": true,
-          "SSLProxy": "example.com",
-          "FTPProxy": "example.com",
-          "SOCKSProxy": "example.com",
+          "SSLProxy": "example.com:8080",
+          "FTPProxy": "example.com:8080",
+          "SOCKSProxy": "example.com:8080",
           "SOCKSVersion": 5,
           "Passthrough": "<local>",
           "AutoConfigURL": "https://example.com/proxy",
@@ -2798,7 +3859,33 @@
       "properties": {
         "Mode": {
           "type": "string",
-          "enum": ["none", "system", "manual", "autoDetect", "autoConfig"]
+          "oneOf": [
+            {
+              "const": "none",
+              "title": "No proxy",
+              "description": "Connect directly, without a proxy."
+            },
+            {
+              "const": "system",
+              "title": "Use system settings",
+              "description": "Use the proxy configured in the operating system."
+            },
+            {
+              "const": "manual",
+              "title": "Manual configuration",
+              "description": "Use the proxy hosts given in `HTTPProxy`, `SSLProxy`, `FTPProxy`, and `SOCKSProxy`."
+            },
+            {
+              "const": "autoDetect",
+              "title": "Auto-detect (WPAD)",
+              "description": "Discover the proxy settings for this network automatically."
+            },
+            {
+              "const": "autoConfig",
+              "title": "Automatic proxy configuration (PAC)",
+              "description": "Use the proxy auto-configuration file at `AutoConfigURL`."
+            }
+          ]
         },
 
         "Locked": {
@@ -2825,7 +3912,18 @@
 
         "SOCKSVersion": {
           "type": "number",
-          "enum": [4, 5]
+          "oneOf": [
+            {
+              "const": 4,
+              "title": "SOCKS v4",
+              "description": "Use version 4 of the SOCKS protocol to reach `SOCKSProxy`."
+            },
+            {
+              "const": 5,
+              "title": "SOCKS v5",
+              "description": "Use version 5 of the SOCKS protocol to reach `SOCKSProxy`."
+            }
+          ]
         },
 
         "UseHTTPProxyForAllProtocols": {
@@ -2854,6 +3952,7 @@
         "firefox_esr": { "version_added": "153" },
         "firefox_enterprise": { "version_added": "150" }
       },
+      "x-restart-required": true,
       "description": "Control relaunch behavior.",
       "examples": [
         {
@@ -2888,9 +3987,11 @@
       "x-compatibility": {
         "firefox": { "version_added": "64" },
         "firefox_esr": { "version_added": "60.4.0" },
-        "firefox_enterprise": { "version_added": "149" }
+        "firefox_enterprise": { "version_added": "149" },
+        "notes": "A string value is accepted from Firefox 68 / Firefox ESR 68, so an empty value (`\"\"`) can be set. Earlier versions accept only an array."
       },
-      "description": "Set the the list of requested locales for the application in order of preference.",
+      "x-restart-required": true,
+      "description": "Set the list of requested locales for the application in order of preference.",
       "examples": [["de", "en-US"]],
       "items": {
         "type": "string"
@@ -2903,8 +4004,10 @@
       "x-compatibility": {
         "firefox": { "version_added": "60" },
         "firefox_esr": { "version_added": "60" },
-        "firefox_enterprise": { "version_added": "149" }
+        "firefox_enterprise": { "version_added": "149" },
+        "notes": "The object form was added in Firefox 68 / Firefox ESR 68. Earlier versions accept only `true` / `false`."
       },
+      "x-restart-required": true,
       "description": "Clear specified data on shutdown, such as History, Cookies, Logins, Cache, Form History, Site Preferences and Offline Website Data.",
       "examples": [
         true,
@@ -2929,7 +4032,10 @@
           "type": "boolean"
         },
         "FormData": {
-          "type": "boolean"
+          "type": "boolean",
+          "x-compatibility": {
+            "notes": "From Firefox 136 / Firefox ESR 140, form data is cleared separately from `History`. In earlier versions, `History` also clears form data."
+          }
         },
         "History": {
           "type": "boolean"
@@ -2944,10 +4050,20 @@
           "type": "boolean"
         },
         "Locked": {
-          "type": "boolean"
+          "type": "boolean",
+          "x-compatibility": {
+            "firefox": { "version_added": "74" },
+            "firefox_esr": { "version_added": "68.6.0" },
+            "firefox_enterprise": { "version_added": "149" }
+          }
         },
         "Exceptions": {
           "type": "array",
+          "x-compatibility": {
+            "firefox": { "version_added": "154" },
+            "firefox_esr": { "version_added": "153.1.0" },
+            "firefox_enterprise": { "version_added": "154" }
+          },
           "items": { "$ref": "#/definitions/origin" }
         }
       }
@@ -2961,9 +4077,21 @@
         "firefox_esr": { "version_added": "60" },
         "firefox_enterprise": { "version_added": "149" }
       },
+      "x-restart-required": true,
       "description": "Set whether or not search bar is displayed.",
       "examples": ["unified"],
-      "enum": ["unified", "separate"]
+      "oneOf": [
+        {
+          "const": "unified",
+          "title": "Address bar only",
+          "description": "Search from the address bar, with no separate search box."
+        },
+        {
+          "const": "separate",
+          "title": "Separate search box",
+          "description": "Add a search box to the toolbar, next to the address bar."
+        }
+      ]
     },
 
     "SearchEngines": {
@@ -2974,7 +4102,8 @@
         "firefox_esr": { "version_added": "60" },
         "firefox_enterprise": { "version_added": "149" }
       },
-      "description": "The following policies allow for configuring search engines in Firefox.",
+      "x-restart-required": true,
+      "description": "Configure search engine settings.",
       "examples": [
         {
           "Default": "Example1",
@@ -2999,6 +4128,12 @@
       "properties": {
         "Add": {
           "type": "array",
+          "x-compatibility": {
+            "notes": [
+              "`Encoding` is available since Firefox ESR 91.",
+              "`Method` listed `POST`, but `POST` (and `PostData`) supported added in Firefox ESR 68."
+            ]
+          },
           "items": {
             "type": "object",
             "required": ["Name", "URLTemplate"],
@@ -3019,7 +4154,18 @@
               },
               "Method": {
                 "type": "string",
-                "enum": ["GET", "POST"]
+                "oneOf": [
+                  {
+                    "const": "GET",
+                    "title": "GET",
+                    "description": "Send the search terms as part of the URL."
+                  },
+                  {
+                    "const": "POST",
+                    "title": "POST",
+                    "description": "Send the search terms in the request body, using `PostData`."
+                  }
+                ]
               },
               "URLTemplate": {
                 "type": "string"
@@ -3044,9 +4190,18 @@
         },
         "Remove": {
           "type": "array",
+          "x-compatibility": {
+            "firefox": { "version_added": "139" },
+            "firefox_esr": { "version_added": "60.2.0" },
+            "firefox_enterprise": { "version_added": "149" }
+          },
           "items": {
             "type": "string"
           }
+        },
+        "RemoveAll": {
+          "type": "boolean",
+          "description": "Remove every application provided search engine except those listed in `Add`. Requires `Add` to specify at least one engine; ignored otherwise."
         }
       }
     },
@@ -3059,6 +4214,7 @@
         "firefox_esr": { "version_added": "68" },
         "firefox_enterprise": { "version_added": "149" }
       },
+      "x-restart-required": true,
       "description": "Enable search suggestions.",
       "examples": [false]
     },
@@ -3071,6 +4227,7 @@
         "firefox_esr": { "version_added": "60.4.0" },
         "firefox_enterprise": { "version_added": "149" }
       },
+      "x-restart-required": true,
       "description": "Install PKCS #11 modules.",
       "examples": [
         {
@@ -3092,12 +4249,22 @@
       "properties": {
         "Add": {
           "type": "object",
+          "x-compatibility": {
+            "firefox": { "version_added": "114" },
+            "firefox_esr": { "version_added": "102.12.0" },
+            "firefox_enterprise": { "version_added": "149" }
+          },
           "patternProperties": {
             "^.*$": { "type": "string" }
           }
         },
         "Delete": {
           "type": "array",
+          "x-compatibility": {
+            "firefox": { "version_added": "114" },
+            "firefox_esr": { "version_added": "102.12.0" },
+            "firefox_enterprise": { "version_added": "149" }
+          },
           "items": {
             "type": "string"
           }
@@ -3113,6 +4280,7 @@
         "firefox_esr": { "version_added": "78.10.0" },
         "firefox_enterprise": { "version_added": "149" }
       },
+      "x-restart-required": true,
       "description": "Show the home button on the toolbar.",
       "examples": [true]
     },
@@ -3125,6 +4293,7 @@
         "firefox_esr": { "version_added": "153" },
         "firefox_enterprise": { "version_added": "150" }
       },
+      "x-restart-required": false,
       "description": "Fine grained control over policies for specific sites.",
       "examples": [
         [
@@ -3144,6 +4313,12 @@
             "Match": ["*.example.net"],
             "Policies": {
               "HttpsOnly": true
+            }
+          },
+          {
+            "Match": ["*.example.com"],
+            "Policies": {
+              "Container": { "id": "work" }
             }
           }
         ]
@@ -3173,6 +4348,22 @@
               },
               "HttpsOnly": {
                 "type": "boolean"
+              },
+              "DisableServiceWorkers": {
+                "type": "boolean"
+              },
+              "Container": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "ephemeral": {
+                    "type": "boolean"
+                  }
+                },
+                "required": ["id"]
               }
             }
           }
@@ -3187,9 +4378,10 @@
       "x-compatibility": {
         "firefox": { "version_added": "138" },
         "firefox_esr": { "version_added": "140" },
-        "firefox_enterprise": { "version_added": false }
+        "firefox_enterprise": { "version_added": "149" }
       },
-      "description": "Configure display settings for the Firefox Terms of Use and Privacy Notice on startup.",
+      "x-restart-required": true,
+      "description": "Configure display settings for the Firefox Terms of Use and Privacy Notice on startup. Reminder: Under the Enterprise Agreement and Data Processing Addendum, your organization is responsible for sharing any legally required notices with your Users and for their use of the Services.",
       "examples": [true]
     },
 
@@ -3201,9 +4393,15 @@
         "firefox_esr": { "version_added": "60.6.0" },
         "firefox_enterprise": { "version_added": "149" }
       },
+      "x-restart-required": true,
       "description": "Set and lock the maximum version of TLS.",
       "examples": ["tls1.3"],
-      "enum": ["tls1", "tls1.1", "tls1.2", "tls1.3"]
+      "oneOf": [
+        { "const": "tls1", "title": "TLS 1.0" },
+        { "const": "tls1.1", "title": "TLS 1.1" },
+        { "const": "tls1.2", "title": "TLS 1.2" },
+        { "const": "tls1.3", "title": "TLS 1.3" }
+      ]
     },
 
     "SSLVersionMin": {
@@ -3214,9 +4412,15 @@
         "firefox_esr": { "version_added": "60.6.0" },
         "firefox_enterprise": { "version_added": "149" }
       },
+      "x-restart-required": true,
       "description": "Set and lock the minimum version of TLS.",
       "examples": ["tls1.2"],
-      "enum": ["tls1", "tls1.1", "tls1.2", "tls1.3"]
+      "oneOf": [
+        { "const": "tls1", "title": "TLS 1.0" },
+        { "const": "tls1.1", "title": "TLS 1.1" },
+        { "const": "tls1.2", "title": "TLS 1.2" },
+        { "const": "tls1.3", "title": "TLS 1.3" }
+      ]
     },
 
     "StartDownloadsInTempDirectory": {
@@ -3227,6 +4431,7 @@
         "firefox_esr": { "version_added": "102" },
         "firefox_enterprise": { "version_added": "149" }
       },
+      "x-restart-required": true,
       "description": "Force downloads to start off in a local, temporary location rather than the default download directory.",
       "examples": [true]
     },
@@ -3239,6 +4444,7 @@
         "firefox_esr": { "version_added": "60.7.0" },
         "firefox_enterprise": { "version_added": "149" }
       },
+      "x-restart-required": true,
       "description": "Add a menuitem to the help menu for specifying support information.",
       "examples": [
         {
@@ -3266,6 +4472,7 @@
         "firefox_esr": { "version_added": "128" },
         "firefox_enterprise": { "version_added": "149" }
       },
+      "x-restart-required": true,
       "description": "Enable or disable webpage translation.",
       "examples": [false]
     },
@@ -3278,6 +4485,7 @@
         "firefox_esr": { "version_added": "68.7.0" },
         "firefox_enterprise": { "version_added": false }
       },
+      "x-restart-required": true,
       "description": "Prevent Firefox from messaging the user in certain situations.",
       "examples": [
         {
@@ -3326,6 +4534,7 @@
         "firefox_esr": { "version_added": "102" },
         "firefox_enterprise": { "version_added": "149" }
       },
+      "x-restart-required": true,
       "description": "Use the system print dialog instead of the print preview window.",
       "examples": [true]
     },
@@ -3338,6 +4547,7 @@
         "firefox_esr": { "version_added": "153" },
         "firefox_enterprise": { "version_added": "149" }
       },
+      "x-restart-required": true,
       "description": "Enable or disable visual search.",
       "examples": [false]
     },
@@ -3350,6 +4560,7 @@
         "firefox_esr": { "version_added": "60" },
         "firefox_enterprise": { "version_added": "149" }
       },
+      "x-restart-required": false,
       "description": "Block websites from being visited.",
       "examples": [
         {
@@ -3361,6 +4572,9 @@
       "properties": {
         "Block": {
           "type": "array",
+          "x-compatibility": {
+            "notes": "`file:` URLs are accepted from Firefox 83 / Firefox ESR 78.5."
+          },
           "items": {
             "type": "string"
           }
@@ -3381,8 +4595,10 @@
       "x-compatibility": {
         "firefox": { "version_added": "91" },
         "firefox_esr": { "version_added": "91" },
-        "firefox_enterprise": { "version_added": "149" }
+        "firefox_enterprise": { "version_added": "149" },
+        "notes": "Only applicable to Windows."
       },
+      "x-restart-required": true,
       "description": "Allow Windows single sign-on for Microsoft, work, and school accounts.",
       "examples": [true]
     },
@@ -3395,6 +4611,7 @@
         "firefox_esr": { "version_added": "153" },
         "firefox_enterprise": { "version_added": "151" }
       },
+      "x-restart-required": true,
       "description": "Enable or disable support for the XSLTProcessor JavaScript API and the XSLT processing instruction.",
       "examples": [false]
     }
