@@ -96,6 +96,7 @@
       <string id="SUPPORTED_FF156_ONLY">Firefox 156 или более поздние версии</string>
       <string id="SUPPORTED_FF157_ONLY">Firefox 157 или более поздние версии</string>
       <string id="SUPPORTED_FF158_ONLY">Firefox 158 или более поздние версии</string>
+      <string id="SUPPORTED_FF163_ONLY">Firefox 163 или более поздние версии</string>
       <string id="firefox">Firefox</string>
       <string id="Permissions_group">Разрешения</string>
       <string id="Camera_group">Камера</string>
