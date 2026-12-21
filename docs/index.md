@@ -1279,7 +1279,7 @@ Note: The policy can be used to disable backup and restore if it would otherwise
 
 **Compatibility:** Firefox 146\
 **CCK2 Equivalent:** N/A\
-**Preferences Affected:** N/A\
+**Preferences Affected:** N/A
 
 #### Windows (GPO)
 ```
