@@ -3074,7 +3074,7 @@
       <parentCategory ref="firefox"/>
       <supportedOn ref="SUPPORTED_FF64"/>
       <elements>
-        <list id="SecurityDevices" key="Software\Policies\Mozilla\Firefox\SecurityDevices" valuePrefix="" explicitValue="true" expandable="true"/>
+        <list id="SecurityDevices" key="Software\Policies\Mozilla\Firefox\SecurityDevices" explicitValue="true" expandable="true"/>
       </elements>
     </policy>
     <policy name="RequestedLocales" class="Both" displayName="$(string.RequestedLocales)" explainText="$(string.RequestedLocales_Explain)" key="Software\Policies\Mozilla\Firefox" presentation="$(presentation.RequestedLocales)">
@@ -4359,7 +4359,7 @@
       <parentCategory ref="SecurityDevices"/>
       <supportedOn ref="SUPPORTED_FF114"/>
       <elements>
-        <list id="SecurityDevices" key="Software\Policies\Mozilla\Firefox\SecurityDevices\Add" valuePrefix="" explicitValue="true" expandable="true"/>
+        <list id="SecurityDevices" key="Software\Policies\Mozilla\Firefox\SecurityDevices\Add" explicitValue="true" expandable="true"/>
       </elements>
     </policy>
     <policy name="SecurityDevices_Delete" class="Both" displayName="$(string.SecurityDevices_Delete)" explainText="$(string.SecurityDevices_Delete_Explain)" key="Software\Policies\Mozilla\Firefox" presentation="$(presentation.SecurityDevices)">
