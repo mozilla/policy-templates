@@ -97,6 +97,7 @@
       <definition name="SUPPORTED_FF156_ONLY" displayName="$(string.SUPPORTED_FF156_ONLY)"/>
       <definition name="SUPPORTED_FF157_ONLY" displayName="$(string.SUPPORTED_FF157_ONLY)"/>
       <definition name="SUPPORTED_FF158_ONLY" displayName="$(string.SUPPORTED_FF158_ONLY)"/>
+      <definition name="SUPPORTED_FF163_ONLY" displayName="$(string.SUPPORTED_FF163_ONLY)"/>
     </definitions>
   </supportedOn>
   <categories>
