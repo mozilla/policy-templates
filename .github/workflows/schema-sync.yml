@@ -63,8 +63,12 @@ jobs:
           # pull request is already open for it, the push updates that PR.
           git push --force origin "$BRANCH"
 
-          if gh pr view "$BRANCH" --json number > /dev/null 2>&1; then
-            echo "A pull request for $BRANCH is already open; the push updated it."
+          # Only an OPEN pull request counts. "gh pr view <branch>" also
+          # returns merged and closed PRs for the branch, which made every
+          # run after the first merge think a PR was open and do nothing.
+          OPEN_PR="$(gh pr list --head "$BRANCH" --state open --json number --jq '.[0].number // empty')"
+          if [ -n "$OPEN_PR" ]; then
+            echo "Pull request #$OPEN_PR is already open for $BRANCH; the push updated it."
             exit 0
           fi
 
