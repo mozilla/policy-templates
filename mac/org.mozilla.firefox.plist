@@ -104,6 +104,13 @@
 		</dict>
 		<key>PrivateBrowsing</key>
 		<true/>
+		<key>DisabledSchemes</key>
+		<array>
+			<string>basic</string>
+			<string>digest</string>
+			<string>ntlm</string>
+			<string>negotiate</string>
+		</array>
 		<key>Locked</key>
 		<true/>
 	</dict>

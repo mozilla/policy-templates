@@ -180,6 +180,10 @@ Si cette stratégie est activée ou non configurée, les préférences d'authent
       <string id="Authentication_PrivateBrowsing_Explain">Si cette stratégie est activée, l'authentification intégrée est utilisée en mode de navigation privée.
 
 Si cette stratégie est désactivée ou non configurée, l'authentification intégrée n'est pas utilisée en mode de navigation privée.</string>
+      <string id="Authentication_DisabledSchemes">Schémas d'authentification désactivés</string>
+      <string id="Authentication_DisabledSchemes_Explain">Si cette stratégie est activée, les schémas d'authentification HTTP indiqués sont désactivés. Les entrées valides sont basic, digest, ntlm et negotiate.
+
+Si cette stratégie est désactivée ou non configurée, tous les schémas d'authentification sont disponibles.</string>
       <string id="BlockAboutAddons">Bloquer le gestionnaire de modules complémentaires</string>
       <string id="BlockAboutAddons_Explain">Si cette stratégie est activée, l'utilisateur ne peut pas accéder au gestionnaire de modules complémentaires ni à about:addons.
 
